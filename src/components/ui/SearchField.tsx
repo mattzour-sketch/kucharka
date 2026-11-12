@@ -16,7 +16,7 @@ export default function SearchField({
   clearLabel?: string;
 }) {
   return (
-    <div className="flex h-11 items-center gap-2 rounded-xl bg-stone-900/[0.06] pl-3 pr-1 text-stone-500 ring-brand/50 transition focus-within:ring-2 dark:bg-white/[0.08] dark:text-stone-400 dark:ring-brand-light/60">
+    <div className="flex h-11 items-center gap-2 rounded-xl bg-stone-900/[0.06] pl-3 pr-1 text-stone-600 ring-brand/50 transition focus-within:ring-2 dark:bg-white/[0.08] dark:text-stone-400 dark:ring-brand-light/60">
       <Icon name="search" />
       <input
         value={value}

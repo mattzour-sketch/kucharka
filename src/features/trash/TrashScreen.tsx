@@ -70,7 +70,7 @@ export default function TrashScreen() {
                     >
                       <span className="min-w-0">
                         <span className="block truncate font-semibold">{recipe.name || '(bez názvu)'}</span>
-                        <span className="block text-xs text-stone-500 dark:text-stone-400">{deletedLabel(recipe.deletedAt)}</span>
+                        <span className="block text-xs text-stone-600 dark:text-stone-400">{deletedLabel(recipe.deletedAt)}</span>
                       </span>
                       <Button role="secondary" onClick={() => void restoreRecipe(recipe.id)}>
                         Obnovit
@@ -97,7 +97,7 @@ export default function TrashScreen() {
                     >
                       <span className="min-w-0">
                         <span className="block truncate font-semibold">{food.name}</span>
-                        <span className="block text-xs text-stone-500 dark:text-stone-400">{deletedLabel(food.deletedAt)}</span>
+                        <span className="block text-xs text-stone-600 dark:text-stone-400">{deletedLabel(food.deletedAt)}</span>
                       </span>
                       <Button role="secondary" onClick={() => void restoreFood(food.id)}>
                         Obnovit

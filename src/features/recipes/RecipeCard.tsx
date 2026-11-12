@@ -65,7 +65,7 @@ export default function RecipeCard({
           <h2 className="line-clamp-2 text-[17px] font-semibold leading-snug tracking-tight">
             {recipe.name || '(bez názvu)'}
           </h2>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-stone-500 dark:text-stone-400">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-stone-600 dark:text-stone-400">
             {prepTime ? (
               <span className="inline-flex items-center gap-1 font-semibold text-stone-700 dark:text-stone-200">
                 <Icon name="clock" className="h-3.5 w-3.5" />
@@ -80,7 +80,7 @@ export default function RecipeCard({
           {preview ? (
             <p
               className={cx(
-                'mt-1.5 text-sm text-stone-500 dark:text-stone-400',
+                'mt-1.5 text-sm text-stone-600 dark:text-stone-400',
                 query.trim() ? 'line-clamp-2' : 'line-clamp-1',
               )}
             >

@@ -63,7 +63,7 @@ export default function StatisticsScreen() {
                     <div className="flex items-baseline justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold">{item.name}</p>
-                        <p className="text-xs text-stone-500 dark:text-stone-400">
+                        <p className="text-xs text-stone-600 dark:text-stone-400">
                           naposledy {formatCzechDate(item.lastCookedOn)}
                         </p>
                       </div>
@@ -108,7 +108,7 @@ export default function StatisticsScreen() {
 function Tile({ label, value }: { label: string; value: string }) {
   return (
     <Card>
-      <p className="text-xs font-medium text-stone-500 dark:text-stone-400">{label}</p>
+      <p className="text-xs font-medium text-stone-600 dark:text-stone-400">{label}</p>
       <p className="mt-1 text-3xl font-bold tabular-nums tracking-tight">{value}</p>
     </Card>
   );

@@ -32,7 +32,7 @@ export default function FoodPicker({
   return (
     <div className="fixed inset-0 z-30 flex flex-col bg-white dark:bg-stone-950">
       <header className="border-b border-stone-200/80 p-3 dark:border-stone-800">
-        {context ? <p className="mb-2 truncate text-sm text-stone-500 dark:text-stone-400">{context}</p> : null}
+        {context ? <p className="mb-2 truncate text-sm text-stone-600 dark:text-stone-400">{context}</p> : null}
         <div className="flex items-center gap-2">
           <input
             value={query}

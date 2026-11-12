@@ -4,7 +4,7 @@
  */
 
 const FIELD_BASE =
-  'bg-stone-900/[0.06] outline-none transition placeholder:text-stone-400 focus-visible:ring-2 focus-visible:ring-brand/50 dark:bg-white/[0.08] dark:placeholder:text-stone-500 dark:focus-visible:ring-brand-light/60';
+  'bg-stone-900/[0.06] outline-none transition placeholder:text-stone-500 focus-visible:ring-2 focus-visible:ring-brand/50 dark:bg-white/[0.08] dark:placeholder:text-stone-400 dark:focus-visible:ring-brand-light/60';
 
 /** Textové pole, textarea, select: plná plocha bez obrysu, fokus = kroužek ve značkové barvě. */
 export const FIELD = `rounded-xl ${FIELD_BASE}`;
@@ -19,7 +19,7 @@ export const SECTION_TITLE = 'text-lg font-bold tracking-tight';
 export const LABEL = 'text-sm font-semibold text-stone-700 dark:text-stone-200';
 
 /** Vedlejší text: nápověda, datum, doplňující údaj. */
-export const MUTED = 'text-stone-500 dark:text-stone-400';
+export const MUTED = 'text-stone-600 dark:text-stone-400';
 
 /** Textový odkaz / textová akce ve značkové barvě. */
 export const LINK = 'font-semibold text-brand hover:text-brand-dark dark:text-brand-light dark:hover:text-white';

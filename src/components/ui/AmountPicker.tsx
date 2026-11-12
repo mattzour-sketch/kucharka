@@ -80,7 +80,7 @@ export default function AmountPicker({
   return (
     <>
       {numberField}
-      <span className="w-9 text-center text-xs text-stone-500 dark:text-stone-400">g</span>
+      <span className="w-9 text-center text-xs text-stone-600 dark:text-stone-400">g</span>
     </>
   );
 }

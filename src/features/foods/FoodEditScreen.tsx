@@ -159,7 +159,7 @@ export default function FoodEditScreen() {
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="Název (Rýže dlouhozrnná)"
-          className="w-full border-b border-stone-200 bg-transparent py-2 text-2xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-400 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-500 dark:focus:border-brand-light"
+          className="w-full border-b border-stone-200 bg-transparent py-2 text-2xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-500 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-400 dark:focus:border-brand-light"
         />
         <input
           value={brand}
@@ -168,7 +168,7 @@ export default function FoodEditScreen() {
           className={cx(FIELD, 'mt-3 h-10 w-full px-3 text-base')}
         />
         {usedIn > 0 ? (
-          <p className="mt-1.5 text-xs text-stone-500 dark:text-stone-400">
+          <p className="mt-1.5 text-xs text-stone-600 dark:text-stone-400">
             Použito v {usedIn} {czechPlural(usedIn, ['receptu', 'receptech', 'receptech'])}
           </p>
         ) : null}
@@ -199,7 +199,7 @@ export default function FoodEditScreen() {
             value={pieceGrams}
             onChange={setPieceGrams}
           />
-          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
             Umožní zadat surovinu v kusech (1 vejce ≈ 60 g).
           </p>
         </div>
@@ -214,7 +214,7 @@ export default function FoodEditScreen() {
               + míra
             </Button>
           </div>
-          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
             Např. „lžíce" = 15 g. Pak jde surovinu zadat v mírách místo gramů.
           </p>
           {portions.length > 0 ? (
@@ -240,7 +240,7 @@ export default function FoodEditScreen() {
                         aria-label="Gramů na 1 míru"
                         className={cx(FIELD_SM, 'h-10 w-16 px-2 text-right text-base font-semibold tabular-nums')}
                       />
-                      <span className="text-xs text-stone-500 dark:text-stone-400">g</span>
+                      <span className="text-xs text-stone-600 dark:text-stone-400">g</span>
                       <IconButton
                         size="sm"
                         tone="danger"

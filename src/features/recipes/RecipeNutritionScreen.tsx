@@ -64,16 +64,16 @@ function TargetKcalHint({ totalKcal, finalWeight }: { totalKcal: number; finalWe
           placeholder="kcal"
           className={cx(FIELD_SM, 'h-9 w-20 px-2 text-right font-semibold tabular-nums')}
         />
-        <span className="text-stone-500 dark:text-stone-400">kcal</span>
+        <span className="text-stone-600 dark:text-stone-400">kcal</span>
       </label>
       {result ? (
         <p className="mt-2 text-stone-600 dark:text-stone-300">
           ≈ <span className="font-bold tabular-nums">{formatNumber(result.portions, 1)}</span> porcí · ≈{' '}
           <span className="font-bold tabular-nums">{formatNumber(result.gramsPerPortion)}</span> g/porce
-          <span className="ml-1 text-xs text-stone-500 dark:text-stone-400">(orientačně)</span>
+          <span className="ml-1 text-xs text-stone-600 dark:text-stone-400">(orientačně)</span>
         </p>
       ) : (
-        <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
+        <p className="mt-2 text-xs text-stone-600 dark:text-stone-400">
           Zadej cílové kcal na porci — spočítám počet porcí i gramáž.
         </p>
       )}
@@ -398,7 +398,7 @@ export default function RecipeNutritionScreen() {
               ) : null}
             </>
           ) : (
-            <p className="text-center text-sm text-stone-500 dark:text-stone-400">
+            <p className="text-center text-sm text-stone-600 dark:text-stone-400">
               Napoj suroviny na potraviny a doplň gramáž, ať se spočítají kalorie.
             </p>
           )}
@@ -438,7 +438,7 @@ export default function RecipeNutritionScreen() {
             <Button role="primary" fullWidth onClick={() => void seedFoodsAndLink(id)}>
               Přidat základní potraviny ({basicFoodCount()})
             </Button>
-            <p className="mt-1.5 text-center text-xs text-stone-500 dark:text-stone-400">Databáze potravin je prázdná.</p>
+            <p className="mt-1.5 text-center text-xs text-stone-600 dark:text-stone-400">Databáze potravin je prázdná.</p>
           </div>
         ) : pendingAutoLinks > 0 ? (
           <div className="mt-4">
@@ -498,7 +498,7 @@ export default function RecipeNutritionScreen() {
                 <p className="font-semibold">{item.rawText}</p>
 
                 {item.isSkipped ? (
-                  <div className="flex items-center justify-between text-sm text-stone-500 dark:text-stone-400">
+                  <div className="flex items-center justify-between text-sm text-stone-600 dark:text-stone-400">
                     <span>přeskočeno</span>
                     <button
                       type="button"
@@ -509,18 +509,35 @@ export default function RecipeNutritionScreen() {
                     </button>
                   </div>
                 ) : food ? (
-                  <div className="mt-2">
-                    <div className="flex items-center gap-2 text-sm">
-                      <span className="min-w-0 flex-1 truncate text-stone-600 dark:text-stone-300">→ {food.name}</span>
+                  <div>
+                    {/* Název potraviny na vlastním řádku a celý – podle něj se ověřuje, na co se
+                        surovina napojila; vedle množství by se ořízl na pár znaků. */}
+                    <p className="mt-0.5 text-sm text-stone-600 dark:text-stone-300">→ {food.name}</p>
+                    <div className="mt-2 flex items-center gap-2 text-sm">
                       <AmountPicker
                         options={options}
                         value={value}
                         onChange={(next) => commitValue(item.id, next, options)}
                       />
-                      <span className="flex w-16 flex-col text-right text-xs tabular-nums text-stone-500 dark:text-stone-400">
-                        {gramsReadout ? <span>{gramsReadout}</span> : null}
-                        {kcalReadout ? <span>{kcalReadout}</span> : null}
-                      </span>
+                      {missingGrams ? (
+                        <span className="min-w-0 flex-1 text-xs font-medium text-amber-700 dark:text-amber-300">
+                          chybí gramy
+                        </span>
+                      ) : (
+                        <span className="flex min-w-0 flex-1 flex-col text-xs tabular-nums text-stone-600 dark:text-stone-400">
+                          {gramsReadout ? <span>{gramsReadout}</span> : null}
+                          {kcalReadout ? <span>{kcalReadout}</span> : null}
+                        </span>
+                      )}
+                      {addMeasureItemId === item.id ? null : (
+                        <button
+                          type="button"
+                          onClick={() => setAddMeasureItemId(item.id)}
+                          className={cx(LINK, 'flex min-h-9 shrink-0 items-center px-1 text-sm')}
+                        >
+                          + míra
+                        </button>
+                      )}
                       <IconButton
                         size="sm"
                         onClick={() => unlinkItem(item)}
@@ -538,34 +555,21 @@ export default function RecipeNutritionScreen() {
                           onClose={() => setAddMeasureItemId(null)}
                         />
                       </div>
-                    ) : (
-                      <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-amber-700 dark:text-amber-300">
-                          {missingGrams ? 'chybí gramy' : ''}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setAddMeasureItemId(item.id)}
-                          className={cx(LINK, 'flex min-h-8 items-center text-sm')}
-                        >
-                          + míra
-                        </button>
-                      </div>
-                    )}
+                    ) : null}
                   </div>
                 ) : item.subRecipeId ? (
-                  <div className="mt-2">
-                    <div className="flex items-center gap-2 text-sm">
-                      <span className="min-w-0 flex-1 truncate text-stone-600 dark:text-stone-300">
-                        → {subRecipe ? subRecipe.name : 'recept nedostupný'}
-                        <span className="ml-1 text-xs text-stone-500 dark:text-stone-400">recept</span>
-                      </span>
+                  <div>
+                    <p className="mt-0.5 text-sm text-stone-600 dark:text-stone-300">
+                      → {subRecipe ? subRecipe.name : 'recept nedostupný'}
+                      <span className="ml-1 text-xs text-stone-600 dark:text-stone-400">recept</span>
+                    </p>
+                    <div className="mt-2 flex items-center gap-2 text-sm">
                       <AmountPicker
                         options={GRAMS_ONLY}
                         value={value}
                         onChange={(next) => commitValue(item.id, next, GRAMS_ONLY)}
                       />
-                      <span className="w-16 text-right text-xs tabular-nums text-stone-500 dark:text-stone-400">{subReadout}</span>
+                      <span className="min-w-0 flex-1 text-xs tabular-nums text-stone-600 dark:text-stone-400">{subReadout}</span>
                       <IconButton
                         size="sm"
                         onClick={() => unlinkItem(item)}
@@ -580,7 +584,7 @@ export default function RecipeNutritionScreen() {
                       </p>
                     ) : null}
                     {subRecipe && subPer100 == null ? (
-                      <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                      <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
                         {subRecipe.name} nemá napojené suroviny —{' '}
                         <Link
                           className={LINK}

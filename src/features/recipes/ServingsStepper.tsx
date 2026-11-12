@@ -19,7 +19,7 @@ export default function ServingsStepper({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-medium text-stone-500 dark:text-stone-400">Porce</span>
+      <span className="text-sm font-medium text-stone-600 dark:text-stone-400">Porce</span>
       <div className="flex items-center rounded-xl bg-stone-900/[0.07] dark:bg-white/10">
         <button type="button" onClick={() => onStep(-1)} className={STEP_BUTTON} aria-label="Míň porcí">
           <Icon name="minus" className="h-4 w-4" />
@@ -33,7 +33,7 @@ export default function ServingsStepper({
         <button
           type="button"
           onClick={() => onStep(base - value)}
-          className="text-xs text-stone-500 transition hover:text-brand dark:text-stone-400 dark:hover:text-brand-light"
+          className="text-xs text-stone-600 transition hover:text-brand dark:text-stone-400 dark:hover:text-brand-light"
           aria-label={`Zpět na ${base}`}
         >
           z {base} · <span className="font-semibold text-brand dark:text-brand-light">zpět</span>

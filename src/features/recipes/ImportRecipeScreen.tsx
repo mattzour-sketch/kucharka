@@ -397,7 +397,7 @@ export default function ImportRecipeScreen() {
       {loaded ? (
         <main className="mx-auto max-w-2xl px-4 py-4">
           {restored ? (
-            <div className="mb-3 flex items-center justify-between gap-3 text-sm text-stone-500 dark:text-stone-400">
+            <div className="mb-3 flex items-center justify-between gap-3 text-sm text-stone-600 dark:text-stone-400">
               <span>{preview ? 'Obnoven rozdělaný náhled.' : 'Obnoven vložený text.'}</span>
               <Button role="ghost" onClick={() => void handleDiscard()}>
                 Zahodit
@@ -417,7 +417,7 @@ export default function ImportRecipeScreen() {
               })}
             >
               <span className="font-semibold">Vložený text</span>
-              <span className="shrink-0 text-stone-500 dark:text-stone-400">Zobrazit ▾</span>
+              <span className="shrink-0 text-stone-600 dark:text-stone-400">Zobrazit ▾</span>
             </button>
           ) : (
             <>
@@ -458,7 +458,7 @@ export default function ImportRecipeScreen() {
           {preview ? (
             <div className="mt-6 border-t border-stone-200/80 pt-5 dark:border-stone-800">
               <p className={SECTION_TITLE}>Náhled – uprav, co parser netrefil</p>
-              <p className="mt-0.5 text-sm text-stone-500 dark:text-stone-400">
+              <p className="mt-0.5 text-sm text-stone-600 dark:text-stone-400">
                 {previewSummary(preview.ingredients, preview.instructions)}
               </p>
               <input
@@ -467,7 +467,7 @@ export default function ImportRecipeScreen() {
                 onChange={(event) => updateField('name', event.target.value)}
                 placeholder={`Název – jinak „${fallbackImportName(preview.source)}"`}
                 aria-label="Název receptu"
-                className="mt-3 w-full border-b border-stone-200 bg-transparent py-2 text-2xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-400 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-500 dark:focus:border-brand-light"
+                className="mt-3 w-full border-b border-stone-200 bg-transparent py-2 text-2xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-500 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-400 dark:focus:border-brand-light"
               />
               {sameNameRecipe ? (
                 <p className="mt-1 text-sm font-medium text-amber-700 dark:text-amber-300">
@@ -477,7 +477,7 @@ export default function ImportRecipeScreen() {
                   </Link>
                 </p>
               ) : null}
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-500 dark:text-stone-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-600 dark:text-stone-400">
                 <span className="flex items-center gap-2">
                   <label htmlFor="servings">Porcí</label>
                   <input

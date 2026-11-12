@@ -31,7 +31,7 @@ export default function TabLayout() {
                   'group flex flex-1 flex-col items-center gap-0.5 pb-1.5 pt-1.5 text-[11px] font-semibold transition focus-visible:outline-none',
                   isActive
                     ? 'text-brand dark:text-brand-light'
-                    : 'text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200',
+                    : 'text-stone-600 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200',
                 )
               }
             >

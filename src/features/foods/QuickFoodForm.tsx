@@ -54,7 +54,7 @@ export default function QuickFoodForm({
         onChange={(event) => setName(event.target.value)}
         autoFocus={initialName.trim() === ''}
         placeholder="Název"
-        className="w-full border-b border-stone-200 bg-transparent py-2 text-xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-400 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-500 dark:focus:border-brand-light"
+        className="w-full border-b border-stone-200 bg-transparent py-2 text-xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-500 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-400 dark:focus:border-brand-light"
       />
 
       <div className="flex items-end gap-3">

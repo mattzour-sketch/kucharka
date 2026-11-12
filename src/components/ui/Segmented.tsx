@@ -41,7 +41,7 @@ export default function Segmented<T extends string>({
               'min-h-8 rounded-lg px-3 py-1 transition',
               selected
                 ? 'bg-white text-stone-900 shadow-sm dark:bg-stone-600 dark:text-white'
-                : 'text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200',
+                : 'text-stone-600 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200',
             )}
           >
             {option.label}

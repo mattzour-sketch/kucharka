@@ -296,9 +296,9 @@ export default function RecipeEditScreen() {
           }}
           enterKeyHint="next"
           placeholder="Název receptu"
-          className="w-full border-b border-stone-200 bg-transparent py-2 text-2xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-400 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-500 dark:focus:border-brand-light"
+          className="w-full border-b border-stone-200 bg-transparent py-2 text-2xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-500 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-400 dark:focus:border-brand-light"
         />
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
           <span className={META_FIELD}>
             <label htmlFor="capturedOn">Datum</label>
             <input
@@ -318,7 +318,7 @@ export default function RecipeEditScreen() {
               onBlur={() => setPrepMinutes((text) => normalizedPrepText(text))}
               inputMode="numeric"
               placeholder="—"
-              className="h-full w-14 bg-transparent text-right font-medium tabular-nums text-stone-900 outline-none placeholder:text-stone-400 dark:text-stone-100 dark:placeholder:text-stone-500"
+              className="h-full w-14 bg-transparent text-right font-medium tabular-nums text-stone-900 outline-none placeholder:text-stone-500 dark:text-stone-100 dark:placeholder:text-stone-400"
             />
             <span>min</span>
           </span>
@@ -330,7 +330,7 @@ export default function RecipeEditScreen() {
               onChange={(event) => setServings(event.target.value)}
               inputMode="decimal"
               placeholder="—"
-              className="h-full w-10 bg-transparent text-right font-medium tabular-nums text-stone-900 outline-none placeholder:text-stone-400 dark:text-stone-100 dark:placeholder:text-stone-500"
+              className="h-full w-10 bg-transparent text-right font-medium tabular-nums text-stone-900 outline-none placeholder:text-stone-500 dark:text-stone-100 dark:placeholder:text-stone-400"
             />
           </span>
         </div>
@@ -372,7 +372,7 @@ export default function RecipeEditScreen() {
           <TagInput value={tags} onChange={setTags} suggestions={tagSuggestions} />
         </div>
 
-        <p className="py-3 text-center text-xs text-stone-500 dark:text-stone-400">
+        <p className="py-3 text-center text-xs text-stone-600 dark:text-stone-400">
           Ukládá se průběžně. Uložit jde kdykoliv, obě pole jsou nepovinná.
         </p>
       </div>

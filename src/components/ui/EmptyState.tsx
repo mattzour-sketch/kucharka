@@ -31,7 +31,7 @@ export default function EmptyState({
         </div>
       ) : null}
       <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      {description != null ? <p className="text-sm text-stone-500 dark:text-stone-400">{description}</p> : null}
+      {description != null ? <p className="text-sm text-stone-600 dark:text-stone-400">{description}</p> : null}
       {action != null ? <div className="mt-2">{action}</div> : null}
     </div>
   );

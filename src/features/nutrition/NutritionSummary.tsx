@@ -51,12 +51,12 @@ export default function NutritionSummary({
         {main ? (
           <div className="flex items-end justify-between gap-4 px-4 pb-2.5 pt-3">
             <div>
-              <p className="text-xs font-medium text-stone-500 dark:text-stone-400">{main.label}</p>
+              <p className="text-xs font-medium text-stone-600 dark:text-stone-400">{main.label}</p>
               <p className="flex items-baseline gap-1.5">
                 <span className="text-[2rem] font-bold leading-none tracking-tight tabular-nums">
                   {formatNumber(main.value.kcal)}
                 </span>
-                <span className="text-sm font-semibold text-stone-500 dark:text-stone-400">kcal</span>
+                <span className="text-sm font-semibold text-stone-600 dark:text-stone-400">kcal</span>
               </p>
             </div>
             <p className="pb-0.5 text-sm font-medium tabular-nums text-stone-700 dark:text-stone-200">
@@ -64,7 +64,7 @@ export default function NutritionSummary({
             </p>
           </div>
         ) : null}
-        <p className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 border-t border-stone-900/[0.07] px-4 py-2 text-xs tabular-nums text-stone-500 dark:border-white/10 dark:text-stone-400">
+        <p className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 border-t border-stone-900/[0.07] px-4 py-2 text-xs tabular-nums text-stone-600 dark:border-white/10 dark:text-stone-400">
           {perServing && per100g ? <span>Na 100 g {formatNumber(per100g.kcal)} kcal</span> : null}
           <span>
             Celkem {formatNumber(total.kcal)} kcal
@@ -108,12 +108,12 @@ function Row({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-3 px-4 py-2.5">
-      <span className={`text-sm ${primary ? 'font-semibold' : 'text-stone-500 dark:text-stone-400'}`}>{label}</span>
+      <span className={`text-sm ${primary ? 'font-semibold' : 'text-stone-600 dark:text-stone-400'}`}>{label}</span>
       <span className="text-right tabular-nums">
         <span className={primary ? 'text-lg font-bold' : 'font-semibold'}>
           {formatNumber(kcal)} kcal
         </span>
-        {detail ? <span className="block text-xs text-stone-500 dark:text-stone-400">{detail}</span> : null}
+        {detail ? <span className="block text-xs text-stone-600 dark:text-stone-400">{detail}</span> : null}
       </span>
     </div>
   );

@@ -156,6 +156,13 @@ export default function CookingModeScreen() {
   const { showUndo } = useUndo();
   useWakeLock();
 
+  // Panel „Uložit do historie" se rozbalí pod okrajem obrazovky a za plovoucími časovači –
+  // posunout ho doprostřed, ať je tlačítko Uložit hned vidět.
+  const finishRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (showFinish) finishRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [showFinish]);
+
   // Načtení sezení: čerstvé obnovit tiše, staré nabídnout.
   useEffect(() => {
     setChecked({});
@@ -658,7 +665,7 @@ export default function CookingModeScreen() {
               />
             </div>
             {!recipe.servings ? (
-              <p className="mt-1 text-right text-xs text-stone-500 dark:text-stone-400">Porce nezadané – počítám od 1.</p>
+              <p className="mt-1 text-right text-xs text-stone-600 dark:text-stone-400">Porce nezadané – počítám od 1.</p>
             ) : null}
             <ul className="mt-2">
               {items.map((item) => {
@@ -666,7 +673,7 @@ export default function CookingModeScreen() {
                   return (
                     <li
                       key={item.id}
-                      className="pb-1 pt-5 text-base font-bold text-stone-500 first:pt-1 dark:text-stone-400"
+                      className="pb-1 pt-5 text-base font-bold text-stone-600 first:pt-1 dark:text-stone-400"
                     >
                       {ingredientHeadingLabel(item.rawText)}
                     </li>
@@ -690,7 +697,7 @@ export default function CookingModeScreen() {
                             <span className="text-stone-400 line-through dark:text-stone-500">{baseText}</span>
                             <span className="font-bold text-brand-dark dark:text-brand-light"> → {replacement.text}</span>
                             {replAmountLabel ? (
-                              <span className="ml-1 text-sm text-stone-500 dark:text-stone-400">{replAmountLabel}</span>
+                              <span className="ml-1 text-sm text-stone-600 dark:text-stone-400">{replAmountLabel}</span>
                             ) : null}
                           </span>
                         </div>
@@ -897,7 +904,7 @@ export default function CookingModeScreen() {
                     })}
                   </span>
                   {stepIngredientLabels[index].length > 0 ? (
-                    <p className="mt-1 text-base text-stone-500 dark:text-stone-400">
+                    <p className="mt-1 text-base text-stone-600 dark:text-stone-400">
                       {stepIngredientLabels[index].join(' · ')}
                     </p>
                   ) : null}
@@ -910,13 +917,14 @@ export default function CookingModeScreen() {
         ) : null}
 
         {items.length === 0 && steps.length === 0 ? (
-          <p className="mt-6 text-stone-500 dark:text-stone-400">Recept zatím nemá suroviny ani postup.</p>
+          <p className="mt-6 text-stone-600 dark:text-stone-400">Recept zatím nemá suroviny ani postup.</p>
         ) : null}
 
         <AdhocTimerForm />
 
         {items.length > 0 || steps.length > 0 ? (
           showFinish ? (
+            <div ref={finishRef}>
             <Card className="mt-8">
               <label className={LABEL}>Uložit do historie vaření</label>
               <textarea
@@ -926,7 +934,7 @@ export default function CookingModeScreen() {
                 className={cx(FIELD, 'mt-2 min-h-[12dvh] w-full resize-none p-3 text-base')}
               />
               {hintTimers.length > 0 ? (
-                <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
                   {hintTimers.length === 1
                     ? `Zruší se i časovač ${hintTimers[0].label}.`
                     : `Zruší se i časovače (${hintTimers.length}).`}
@@ -936,11 +944,13 @@ export default function CookingModeScreen() {
                 <Button role="primary" onClick={handleFinish}>
                   Uložit do historie
                 </Button>
+                {/* „Zpět", ne „Zrušit": hned pod panelem jsou „Zrušit" u časovačů. */}
                 <Button role="secondary" onClick={() => setShowFinish(false)}>
-                  Zrušit
+                  Zpět
                 </Button>
               </div>
             </Card>
+            </div>
           ) : (
             // Dokumentovaná výjimka z jedné velikosti primary: hlavní CTA vaření
             // zůstává výrazné (větší písmo, 56 px) a přes celou šířku.

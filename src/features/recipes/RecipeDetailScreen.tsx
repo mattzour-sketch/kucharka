@@ -281,7 +281,7 @@ export default function RecipeDetailScreen() {
         <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight">
           {recipe.name || '(bez názvu)'}
         </h1>
-        <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm text-stone-500 dark:text-stone-400">
+        <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm text-stone-600 dark:text-stone-400">
           {recipe.prepMinutes ? (
             <span className="inline-flex items-center gap-1 font-semibold text-stone-700 dark:text-stone-200">
               <Icon name="clock" className="h-4 w-4" />
@@ -375,7 +375,7 @@ export default function RecipeDetailScreen() {
                 row.heading !== null ? (
                   <li
                     key={row.id}
-                    className="pb-1.5 pt-5 text-sm font-semibold text-stone-500 first:pt-1 dark:text-stone-400"
+                    className="pb-1.5 pt-5 text-sm font-semibold text-stone-600 first:pt-1 dark:text-stone-400"
                   >
                     {row.heading}
                   </li>
@@ -391,7 +391,7 @@ export default function RecipeDetailScreen() {
             </ul>
             {!recipe.servings ? (
               <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-sm text-stone-500 dark:text-stone-400">Pro kolik porcí?</span>
+                <span className="mr-1 text-sm text-stone-600 dark:text-stone-400">Pro kolik porcí?</span>
                 {SERVINGS_CHOICES.map((count) => (
                   <FilterChip key={count} active={false} onClick={() => void handleSetServings(count)}>
                     {count}
@@ -434,7 +434,7 @@ export default function RecipeDetailScreen() {
         ) : null}
 
         {!hasIngredients && !hasSteps && !legacyText ? (
-          <p className="mt-5 text-stone-500 dark:text-stone-400">Zatím bez obsahu. Klepni na „Upravit" nebo přidej fotku.</p>
+          <p className="mt-5 text-stone-600 dark:text-stone-400">Zatím bez obsahu. Klepni na „Upravit" nebo přidej fotku.</p>
         ) : null}
 
         <section className="mt-8">
@@ -467,7 +467,7 @@ export default function RecipeDetailScreen() {
                       <Icon name="close" className="h-4 w-4" />
                     </IconButton>
                   </div>
-                  <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">{formatCzechDate(note.notedOn)}</p>
+                  <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">{formatCzechDate(note.notedOn)}</p>
                 </li>
               ))}
             </ul>
@@ -477,7 +477,7 @@ export default function RecipeDetailScreen() {
               key={note.id}
               className="mt-3 rounded-xl border border-dashed border-stone-300 px-3 py-2 dark:border-stone-700"
             >
-              <summary className="cursor-pointer py-1 text-sm text-stone-500 dark:text-stone-400">
+              <summary className="cursor-pointer py-1 text-sm text-stone-600 dark:text-stone-400">
                 Originál · {formatCzechDate(note.notedOn)}
               </summary>
               <div className="mt-2 flex items-start justify-between gap-3">
@@ -561,7 +561,7 @@ export default function RecipeDetailScreen() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">podle receptu</p>
+                    <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">podle receptu</p>
                   )}
                   {view.canReplay ? (
                     <button

@@ -94,12 +94,12 @@ export default function FoodsScreen() {
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{food.name}</p>
                       {food.brand ? (
-                        <p className="truncate text-xs text-stone-500 dark:text-stone-400">{food.brand}</p>
+                        <p className="truncate text-xs text-stone-600 dark:text-stone-400">{food.brand}</p>
                       ) : null}
                     </div>
                     <div className="shrink-0 text-right text-sm">
                       <span className="font-bold tabular-nums">{formatNumber(food.energyKcal)} kcal</span>
-                      <span className="block text-xs text-stone-500 dark:text-stone-400">na 100 {food.basis}</span>
+                      <span className="block text-xs text-stone-600 dark:text-stone-400">na 100 {food.basis}</span>
                     </div>
                   </Link>
                 </li>

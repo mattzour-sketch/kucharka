@@ -133,7 +133,7 @@ export default function TimerDock() {
                 {timer.label}
               </p>
               {ago ? (
-                <p className={`text-xs ${state === 'ringing' ? 'text-amber-800 dark:text-amber-200' : 'text-stone-500 dark:text-stone-400'}`}>
+                <p className={`text-xs ${state === 'ringing' ? 'text-amber-800 dark:text-amber-200' : 'text-stone-600 dark:text-stone-400'}`}>
                   Doběhl {ago}
                 </p>
               ) : null}

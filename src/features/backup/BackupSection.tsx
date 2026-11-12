@@ -104,7 +104,7 @@ export default function BackupSection() {
   return (
     <section className={cardClass()}>
       <h2 className="text-base font-bold">Záloha dat</h2>
-      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+      <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
         Data žijí jen v tomhle prohlížeči. Export je tvoje záloha a zároveň způsob, jak recepty
         přenést jinam.
       </p>
@@ -197,7 +197,7 @@ function RestorePreviewBody({
 
   return (
     <div className="space-y-3">
-      <p className="text-stone-500 dark:text-stone-400">
+      <p className="text-stone-600 dark:text-stone-400">
         {parsed.exportedAt ? `Záloha z ${formatCzechDateTime(parsed.exportedAt)}` : 'Záloha (datum neznámé)'} ·{' '}
         {formatFileSize(preview.fileSize)}
       </p>
@@ -240,7 +240,7 @@ function RestorePreviewBody({
         </div>
       ) : null}
 
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-0.5 border-t border-stone-200/80 pt-3 tabular-nums text-stone-500 dark:border-stone-800 dark:text-stone-400">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-0.5 border-t border-stone-200/80 pt-3 tabular-nums text-stone-600 dark:border-stone-800 dark:text-stone-400">
         <Row label="Recepty" value={counts.recipes} />
         <Row label="Suroviny" value={counts.recipeItems} />
         <Row label="Poznámky" value={counts.recipeNotes} />

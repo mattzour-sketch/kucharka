@@ -12,6 +12,7 @@ import {
 } from './shoppingRepo';
 import ScreenHeader from '../../components/ui/ScreenHeader';
 import { czechPlural } from '../../lib/plural';
+import { groupShoppingItems } from '../../lib/shoppingGroups';
 import Button from '../../components/ui/Button';
 import IconButton from '../../components/ui/IconButton';
 import EmptyState from '../../components/ui/EmptyState';
@@ -33,11 +34,8 @@ export default function ShoppingListScreen() {
   // Dokud data nedorazí, neukazuj „prázdný seznam" – to je jen probliknutí, ne stav.
   const loading = items === undefined;
   const list = items ?? [];
-  // Nakoupené (odškrtnuté) klesají dolů, ať jsou aktivní položky nahoře.
-  const sorted = [...list].sort((a, b) => {
-    if (a.checked !== b.checked) return a.checked ? 1 : -1;
-    return a.sortOrder - b.sortOrder;
-  });
+  // Ruční položky nahoře, pak po receptech (název receptu jednou jako nadpis), nakoupené dole.
+  const groups = groupShoppingItems(list);
   const checkedCount = list.filter((item) => item.checked).length;
 
   function submitDraft() {
@@ -67,7 +65,7 @@ export default function ShoppingListScreen() {
         title="Nákup"
         actions={
           !loading && list.length > 0 ? (
-            <span className="text-sm tabular-nums text-stone-500 dark:text-stone-400">
+            <span className="text-sm tabular-nums text-stone-600 dark:text-stone-400">
               {list.length} {czechPlural(list.length, ['položka', 'položky', 'položek'])}
               {checkedCount > 0 ? ` · ${checkedCount} nakoupeno` : ''}
             </span>
@@ -102,48 +100,63 @@ export default function ShoppingListScreen() {
           />
         ) : (
           <>
-            <ul
-              className={cardClass({
-                padding: 'none',
-                className: 'mt-4 flex flex-col divide-y divide-stone-900/[0.07] overflow-hidden dark:divide-white/10',
-              })}
-            >
-              {sorted.map((item) => (
-                <li key={item.id} className="flex min-h-14 items-center gap-2 py-1.5 pl-4 pr-2">
-                  <button
-                    type="button"
-                    onClick={() => void setShoppingChecked(item.id, !item.checked)}
-                    className="flex min-w-0 flex-1 items-center gap-3 text-left"
-                    aria-pressed={item.checked}
+            {groups.map((group) => {
+              const heading = group.kind === 'done' ? 'Nakoupeno' : group.title;
+              return (
+                <section key={group.kind === 'recipe' ? `recept:${group.title}` : group.kind} className="mt-4">
+                  {heading ? (
+                    <h2 className="px-1 pb-1.5 text-sm font-semibold text-stone-600 dark:text-stone-400">
+                      {heading}
+                    </h2>
+                  ) : null}
+                  <ul
+                    className={cardClass({
+                      padding: 'none',
+                      className: 'flex flex-col divide-y divide-stone-900/[0.07] overflow-hidden dark:divide-white/10',
+                    })}
                   >
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition ${
-                        item.checked
-                          ? 'border-brand bg-brand text-white dark:border-brand-bright dark:bg-brand-bright'
-                          : 'border-stone-400 text-transparent dark:border-stone-500'
-                      }`}
-                    >
-                      <Icon name="check" className="h-4 w-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className={item.checked ? 'text-stone-400 line-through dark:text-stone-500' : ''}>
-                        {item.text}
-                      </span>
-                      {item.source ? (
-                        <span className="ml-2 text-xs text-stone-500 dark:text-stone-400">· {item.source}</span>
-                      ) : null}
-                    </span>
-                  </button>
-                  <IconButton
-                    size="sm"
-                    onClick={() => void deleteShoppingItem(item.id)}
-                    aria-label="Odebrat položku"
-                  >
-                    <Icon name="close" className="h-4 w-4" />
-                  </IconButton>
-                </li>
-              ))}
-            </ul>
+                    {group.items.map((item) => (
+                      <li key={item.id} className="flex items-stretch">
+                        {/* Odškrtnutí bere celou výšku řádku (56 px), ne jen výšku textu. */}
+                        <button
+                          type="button"
+                          onClick={() => void setShoppingChecked(item.id, !item.checked)}
+                          className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-1.5 pl-4 text-left"
+                          aria-pressed={item.checked}
+                        >
+                          <span
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                              item.checked
+                                ? 'border-brand bg-brand text-white dark:border-brand-bright dark:bg-brand-bright'
+                                : 'border-stone-400 text-transparent dark:border-stone-500'
+                            }`}
+                          >
+                            <Icon name="check" className="h-4 w-4" />
+                          </span>
+                          <span
+                            className={cx(
+                              'min-w-0',
+                              item.checked && 'text-stone-400 line-through dark:text-stone-500',
+                            )}
+                          >
+                            {item.text}
+                          </span>
+                        </button>
+                        <span className="flex items-center pl-2 pr-2">
+                          <IconButton
+                            size="sm"
+                            onClick={() => void deleteShoppingItem(item.id)}
+                            aria-label="Odebrat položku"
+                          >
+                            <Icon name="close" className="h-4 w-4" />
+                          </IconButton>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
 
             <div className="mt-3 flex flex-wrap gap-2">
               {checkedCount > 0 ? (
