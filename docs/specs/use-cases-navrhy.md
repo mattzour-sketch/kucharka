@@ -132,6 +132,55 @@ nepřidává závislost. Rozsah času u **Doby** při importu bere dál horní m
 
 ---
 
+## Procházka 2026-11-11 — body 1–4 ✅ HOTOVO (2026-11-12), body 5–14 OTEVŘENÉ
+
+Procházka po novém vzhledu, jen mobil (375 px), světlý i tmavý režim, 8 zkušebních receptů +
+vestavěná databáze potravin. Desktop Martin odložil. Nevyzkoušeno: focení a galerie, export
+a obnova zálohy, sdílení. Body 5–14 Martin zatím nevybral – jsou to návrhy, ne schválená práce.
+Žádný nemění `stores()` ani nepřidává závislost.
+
+**Hotovo (commit e69e67c)**
+1. Vaření → Hotovo: panel „Uložit do historie“ se po rozbalení posune na oči (dřív pod okrajem
+   a za plovoucími časovači); „Zrušit“ v panelu je „Zpět“.
+2. Kalorie: název napojené potraviny na vlastním řádku a celý, „+ míra“ v řádku s množstvím.
+3. Nákup: odškrtnutí bere celou výšku řádku; položky po receptech, nakoupené dole (`lib/shoppingGroups.ts`).
+4. Čitelnost: placeholder `stone-500` / tmavý `stone-400`, vedlejší text `stone-600`.
+
+**Mate**
+5. **Vložit recept má tři ukládací tlačítka.** Dvě modrá (Uložit v hlavičce, Rozebrat) a pod nimi
+   „Uložit bez rozebrání“; není poznat, čím se liší od „Uložit“. „Jak na recept z Instagramu“
+   vypadá jako karta, ne jako rozbalovací nápověda. Návrh: jedno primární tlačítko podle stavu
+   (před rozebráním Rozebrat, po něm Uložit), nápovědě přidat šipku.
+6. **Statistiky: průměr kalorií bez označení odhadu.** „Ø kalorie/porce 634 kcal“ se počítá i ze
+   záznamů s neúplným napojením, ale neřekne to (historie na detailu „orientační (z 6 z 7)“ má).
+   Dotýká se pravidla 4. Návrh: u dlaždice „orientační“, když aspoň jeden započtený záznam má
+   `nutrition.connected < nutrition.countable`. Logika do `cookingStats.ts` + test.
+7. **Výběr potraviny hledá celý text suroviny.** U „hrst strouhaného sýra navrch (kdo chce)“ se
+   předvyplní „strouhaného sýra navrch“, nic se nenajde a nabídne se založit potravinu s tímhle
+   názvem. Hledání „sýr“ vrací i „Pohanka (syrová)“ a všechny syrové rýže. Návrh: předvyplnit jen
+   hlavní slovo (jako `extractFoodQuery` u návrhů), u krátkého dotazu chtít shodu celého slova.
+8. **Recept jen s názvem má hlavní tlačítko „Vařit“.** Vede na „Recept zatím nemá suroviny ani
+   postup“. Návrh: u prázdného receptu je primární „Upravit“, Vařit se neukáže.
+9. **Toasty zakrývají a ořezávají.** Po „Do nákupu“ toast překryje právě řadu Sdílet / Duplikovat /
+   Do nákupu a do seznamu nevede (ten je až přes Víc). Na Kaloriích se text ořízne: „Napárováno
+   6 surovin · přes…“. Návrh: delší zprávu zalomit na dva řádky; u nákupu akce „Otevřít“.
+
+**Drobnosti**
+10. Seznam receptů: „upraveno dnes“ je jednou vedle štítků, jindy na vlastním řádku – karty mají
+    různý rytmus. Návrh: vždy na stejném místě.
+11. Úprava receptu: křížek u štítku má 20 × 20 px; pravidla vzhledu chtějí nejméně 32.
+12. Kalorie, texty: „⚠“ je znak, ne ikona z `Icon` (`NutritionSummary.tsx`); „napojit / přeskočit /
+    vrátit“ malými písmeny proti „Uložit / Zrušit“ jinde; „Cíl na porci“ má „kcal“ v poli i za ním;
+    „spočítáno z 6 z 7 surovin“ → „započteno 6 ze 7 surovin“.
+13. Víc: „0.4 MB“ s tečkou místo čárky.
+14. Vaření: „z 4 · zpět“ u porcí je drobný odkaz, v kuchyni se špatně trefuje.
+
+**K úvaze:** Potraviny jsou 425 vysokých karet (9 na obrazovku); hustší řádkový seznam by ukázal
+dvojnásobek. Vedlejší text `stone-600` (bod 4) mírně mění schválený vzhled – Martin ho ještě
+neviděl na telefonu.
+
+---
+
 ## UC027 — Našeptávač potravin už při psaní receptu ⏸ PARKOVIŠTĚ
 
 > Pozn. 2026-09-08: Po přečtení `RecipeEditScreen` zaparkováno. Obrazovka psaní jsou dvě prostá
@@ -186,4 +235,5 @@ Velké stories jsou hotové. UC021 Týdenní plán je zahozený. V backlogu zůs
 **UC026 Chytřejší přenos** (OCR/hlas/URL — nová závislost, napřed se zeptat; text z jiných appek
 už řeší Sdílení do appky) a **UC027** (koliduje s architekturou zachycení). Další práce jsou drobná
 vylepšení z dogfoodingu a procházek appkou, ne nové stories. Procházky 2026-10-29 i 2026-10-31
-jsou hotové; další kandidáti vzejdou z příští procházky appkou.
+jsou hotové. Z procházky 2026-11-11 zbývají body 5–14 (čekají na Martinův výběr); odložené zůstává
+vlastní písmo a boční panel na desktopu.
