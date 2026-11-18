@@ -66,6 +66,8 @@ export default function RecipeCard({
             {recipe.name || '(bez názvu)'}
           </h2>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-stone-600 dark:text-stone-400">
+            {/* Datum vždy první – podle počtu štítků by jinak skákalo mezi řádky. */}
+            <span>{dateLabel}</span>
             {prepTime ? (
               <span className="inline-flex items-center gap-1 font-semibold text-stone-700 dark:text-stone-200">
                 <Icon name="clock" className="h-3.5 w-3.5" />
@@ -75,7 +77,6 @@ export default function RecipeCard({
             {recipe.tags.map((tag) => (
               <Tag key={tag}>{tag}</Tag>
             ))}
-            <span>{dateLabel}</span>
           </div>
           {preview ? (
             <p

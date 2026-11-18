@@ -63,6 +63,12 @@ const PATHS = {
       <circle cx="16.5" cy="18.5" r="1.3" />
     </>
   ),
+  alert: (
+    <>
+      <path d="M12 4.5l8.5 15h-17z" />
+      <path d="M12 10.5v4M12 17.2v.1" />
+    </>
+  ),
   chart: <path d="M5 19V11M10 19V5M15 19v-6M20 19V8" />,
   trash: (
     <>

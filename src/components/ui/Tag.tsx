@@ -21,7 +21,8 @@ export default function Tag({
         <button
           type="button"
           onClick={onRemove}
-          className="shrink-0 text-stone-400 transition hover:text-stone-700 dark:text-stone-500 dark:hover:text-stone-200"
+          // Viditelně drobný křížek, ale klikací plocha 32 × 32 (záporné okraje drží výšku štítku).
+          className="-my-2 -ml-1 -mr-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-stone-400 transition hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 dark:text-stone-500 dark:hover:text-stone-200"
           aria-label={removeLabel ?? 'Odebrat štítek'}
         >
           <Icon name="close" className="h-4 w-4" />

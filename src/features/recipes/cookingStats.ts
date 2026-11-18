@@ -21,13 +21,15 @@ export interface CookingStats {
   distinctRecipes: number;
   /** Průměr kalorií na porci přes záznamy, co je mají; null, když žádný nemá. */
   avgPortionKcal: number | null;
+  /** Aspoň jeden započtený záznam měl neúplné napojení – průměr je jen orientační (pravidlo 4). */
+  avgPortionKcalPartial: boolean;
   lastCookedOn: string | null;
   top: RecipeCookStat[];
   /** Kolik existujících receptů ještě nikdy nebylo uvařeno. */
   neverCookedCount: number;
 }
 
-type StatLog = Pick<CookLog, 'recipeId' | 'recipeName' | 'cookedOn' | 'perPortion'>;
+type StatLog = Pick<CookLog, 'recipeId' | 'recipeName' | 'cookedOn' | 'perPortion' | 'nutrition'>;
 type StatRecipe = Pick<Recipe, 'id' | 'name' | 'deletedAt'>;
 
 export function computeCookingStats(
@@ -44,6 +46,7 @@ export function computeCookingStats(
   let cooksThisMonth = 0;
   let kcalSum = 0;
   let kcalCount = 0;
+  let kcalPartial = false;
   let lastCookedOn: string | null = null;
   const byRecipe = new Map<string, { count: number; last: string; snapshotName: string }>();
 
@@ -52,6 +55,7 @@ export function computeCookingStats(
     if (log.perPortion && Number.isFinite(log.perPortion.kcal)) {
       kcalSum += log.perPortion.kcal;
       kcalCount += 1;
+      if (log.nutrition && log.nutrition.connected < log.nutrition.countable) kcalPartial = true;
     }
     if (!lastCookedOn || log.cookedOn > lastCookedOn) lastCookedOn = log.cookedOn;
     const agg = byRecipe.get(log.recipeId);
@@ -85,6 +89,7 @@ export function computeCookingStats(
     cooksThisMonth,
     distinctRecipes: byRecipe.size,
     avgPortionKcal: kcalCount > 0 ? kcalSum / kcalCount : null,
+    avgPortionKcalPartial: kcalPartial,
     lastCookedOn,
     top,
     neverCookedCount,

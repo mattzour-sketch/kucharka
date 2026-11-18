@@ -61,7 +61,7 @@ function TargetKcalHint({ totalKcal, finalWeight }: { totalKcal: number; finalWe
           value={target}
           onChange={(event) => setTarget(event.target.value)}
           inputMode="decimal"
-          placeholder="kcal"
+          aria-label="Cíl kcal na porci"
           className={cx(FIELD_SM, 'h-9 w-20 px-2 text-right font-semibold tabular-nums')}
         />
         <span className="text-stone-600 dark:text-stone-400">kcal</span>
@@ -505,7 +505,7 @@ export default function RecipeNutritionScreen() {
                       onClick={() => void updateRecipeItemLink(item.id, { isSkipped: false })}
                       className={cx(LINK, 'flex min-h-9 items-center')}
                     >
-                      vrátit
+                      Vrátit
                     </button>
                   </div>
                 ) : food ? (
@@ -606,13 +606,13 @@ export default function RecipeNutritionScreen() {
                       </Button>
                     ) : null}
                     <Button role="tint" onClick={() => setPickingItemId(item.id)}>
-                      napojit
+                      Napojit
                     </Button>
                     <Button
                       role="ghost"
                       onClick={() => void updateRecipeItemLink(item.id, { isSkipped: true })}
                     >
-                      přeskočit
+                      Přeskočit
                     </Button>
                   </div>
                 )}

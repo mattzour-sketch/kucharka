@@ -6,7 +6,7 @@ import { formatCzechDate, formatRecentDate } from '../../lib/date';
 import { recipeDateLine } from '../../lib/recipeDates';
 import { cookLogView } from '../../lib/cookLogView';
 import { formatNumber } from '../../lib/num';
-import { czechPlural } from '../../lib/plural';
+import { czechFrom, czechPlural } from '../../lib/plural';
 import { scaleQuantityText } from '../../lib/scale';
 import { ingredientHeadingLabel, isIngredientHeading } from '../../lib/ingredientSection';
 import { formatPrepTime } from '../../lib/prepTime';
@@ -201,6 +201,8 @@ export default function RecipeDetailScreen() {
   const hasIngredients = items.length > 0;
   const hasSteps = Boolean(recipe.instructions && recipe.instructions.trim());
   const legacyText = !hasIngredients && !hasSteps ? (recipe.rawCapture ?? '').trim() : '';
+  // Recept jen s názvem: vařit není co, hlavní akce je doplnit ho.
+  const isEmpty = !hasIngredients && !hasSteps && !legacyText;
   const viewingPhoto = photos.find((photo) => photo.id === viewingPhotoId) ?? null;
   const steps = cookingSteps(recipe.instructions);
 
@@ -260,19 +262,21 @@ export default function RecipeDetailScreen() {
             >
               <Icon name="star" filled={recipe.isFavorite} className="h-6 w-6" />
             </IconButton>
-            <Button role="secondary" to={`/recept/${recipe.id}/upravit`}>
+            <Button role={isEmpty ? 'primary' : 'secondary'} to={`/recept/${recipe.id}/upravit`}>
               Upravit
             </Button>
-            <Button
-              role="primary"
-              onClick={() =>
-                navigate(`/recept/${recipe.id}/varit`, {
-                  state: targetServings !== null ? { servings: targetServings } : null,
-                })
-              }
-            >
-              Vařit
-            </Button>
+            {isEmpty ? null : (
+              <Button
+                role="primary"
+                onClick={() =>
+                  navigate(`/recept/${recipe.id}/varit`, {
+                    state: targetServings !== null ? { servings: targetServings } : null,
+                  })
+                }
+              >
+                Vařit
+              </Button>
+            )}
           </>
         }
       />
@@ -433,7 +437,7 @@ export default function RecipeDetailScreen() {
           </Card>
         ) : null}
 
-        {!hasIngredients && !hasSteps && !legacyText ? (
+        {isEmpty ? (
           <p className="mt-5 text-stone-600 dark:text-stone-400">Zatím bez obsahu. Klepni na „Upravit" nebo přidej fotku.</p>
         ) : null}
 
@@ -539,7 +543,7 @@ export default function RecipeDetailScreen() {
                       )}{' '}
                       kcal {histMode === 'cely' ? 'celkem' : '/ porce'}
                       {log.nutrition && log.nutrition.connected < log.nutrition.countable
-                        ? ` · orientační (z ${log.nutrition.connected} z ${log.nutrition.countable})`
+                        ? ` · orientační (${log.nutrition.connected} ${czechFrom(log.nutrition.countable)} ${log.nutrition.countable} surovin)`
                         : ''}
                     </p>
                   ) : null}

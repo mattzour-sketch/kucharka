@@ -72,6 +72,22 @@ describe('computeCookingStats', () => {
     const logs = [log('a', 'A', '2026-08-10', 500), log('a', 'A', '2026-08-11', 300), log('a', 'A', '2026-08-12')];
     const stats = computeCookingStats(logs, [recipe('a', 'A')], '2026-08-19');
     expect(stats.avgPortionKcal).toBe(400); // (500 + 300) / 2, prázdný se nepočítá
+    expect(stats.avgPortionKcalPartial).toBe(false);
+  });
+
+  it('průměr je orientační, když aspoň jeden započtený záznam má neúplné napojení', () => {
+    const full = { ...log('a', 'A', '2026-08-10', 500), nutrition: { connected: 5, countable: 5 } };
+    const partial = { ...log('a', 'A', '2026-08-11', 300), nutrition: { connected: 6, countable: 7 } };
+    expect(computeCookingStats([full], [recipe('a', 'A')], '2026-08-19').avgPortionKcalPartial).toBe(false);
+    expect(computeCookingStats([full, partial], [recipe('a', 'A')], '2026-08-19').avgPortionKcalPartial).toBe(true);
+  });
+
+  it('neúplný záznam bez kalorií průměr neoznačí (do průměru se nepočítá)', () => {
+    const noKcal = { ...log('a', 'A', '2026-08-11'), nutrition: { connected: 0, countable: 7 } };
+    const full = { ...log('a', 'A', '2026-08-10', 500), nutrition: { connected: 5, countable: 5 } };
+    const stats = computeCookingStats([full, noKcal], [recipe('a', 'A')], '2026-08-19');
+    expect(stats.avgPortionKcal).toBe(500);
+    expect(stats.avgPortionKcalPartial).toBe(false);
   });
 
   it('smazaný recept se počítá do historie, jméno vezme ze snímku, nejde otevřít', () => {

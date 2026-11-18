@@ -33,7 +33,7 @@ export default function ServingsStepper({
         <button
           type="button"
           onClick={() => onStep(base - value)}
-          className="text-xs text-stone-600 transition hover:text-brand dark:text-stone-400 dark:hover:text-brand-light"
+          className="flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-xl px-2.5 text-sm text-stone-600 transition hover:bg-stone-900/[0.06] hover:text-brand active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-brand-light dark:focus-visible:ring-brand-light/60 motion-reduce:active:scale-100"
           aria-label={`Zpět na ${base}`}
         >
           z {base} · <span className="font-semibold text-brand dark:text-brand-light">zpět</span>

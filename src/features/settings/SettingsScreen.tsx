@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
 import { estimateStorage, isStoragePersisted } from '../../lib/storage';
+import { formatNumber } from '../../lib/num';
 import BackupSection from '../backup/BackupSection';
 import ScreenHeader from '../../components/ui/ScreenHeader';
 import Segmented from '../../components/ui/Segmented';
@@ -11,7 +12,7 @@ import { cardClass } from '../../components/ui/cardClass';
 import { readThemePref, setThemePref, type ThemePref } from '../../lib/theme';
 
 function formatMB(bytes: number): string {
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${formatNumber(bytes / (1024 * 1024), 1)} MB`;
 }
 
 /** Řádek seskupeného seznamu odkazů: ikona, název, volitelný počet a šipka. */

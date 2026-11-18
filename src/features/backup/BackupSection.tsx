@@ -8,6 +8,7 @@ import { formatCzechDateTime, formatRelativeDays, todayIso } from '../../lib/dat
 import { backupContentCounts, restoreItemsAdded, type RestoreMode } from '../../lib/backup';
 import { writeLastBackupAt } from '../../lib/backupStatus';
 import { czechPlural } from '../../lib/plural';
+import { formatNumber } from '../../lib/num';
 import { useBackupReminder } from './useBackupReminder';
 import { applyRestore, exportBackupJson, prepareRestore, type RestorePreview } from './dbBackup';
 
@@ -23,7 +24,7 @@ const RESTORE_MODES = [
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} kB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${formatNumber(bytes / (1024 * 1024), 1)} MB`;
 }
 
 type Notice = { text: string; tone: 'info' | 'error' } | null;

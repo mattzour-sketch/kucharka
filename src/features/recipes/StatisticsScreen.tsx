@@ -50,6 +50,7 @@ export default function StatisticsScreen() {
               <Tile
                 label="Ø kalorie/porce"
                 value={stats.avgPortionKcal != null ? `${formatNumber(stats.avgPortionKcal)} kcal` : '—'}
+                note={stats.avgPortionKcal != null && stats.avgPortionKcalPartial ? 'orientační' : undefined}
               />
             </div>
 
@@ -105,11 +106,12 @@ export default function StatisticsScreen() {
   );
 }
 
-function Tile({ label, value }: { label: string; value: string }) {
+function Tile({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <Card>
       <p className="text-xs font-medium text-stone-600 dark:text-stone-400">{label}</p>
       <p className="mt-1 text-3xl font-bold tabular-nums tracking-tight">{value}</p>
+      {note ? <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-400">{note}</p> : null}
     </Card>
   );
 }

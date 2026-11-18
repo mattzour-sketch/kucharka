@@ -1,4 +1,6 @@
 import { formatNumber } from '../../lib/num';
+import { czechFrom } from '../../lib/plural';
+import Icon from '../../components/ui/Icon';
 import type { Nutrients } from '../../lib/nutrition';
 import type { RecipeNutritionResult } from './recipeNutrition';
 import { cardClass } from '../../components/ui/cardClass';
@@ -34,8 +36,10 @@ export default function NutritionSummary({
   const partial = comp.ratio < 1;
   const warning = partial ? (
     <p className="flex items-center gap-1.5 bg-amber-100 px-4 py-2 text-xs font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
-      <span aria-hidden>⚠</span>
-      <span>Orientační – spočítáno z {comp.connected} z {comp.countable} surovin</span>
+      <Icon name="alert" className="h-4 w-4 shrink-0" />
+      <span>
+        Orientační – započteno {comp.connected} {czechFrom(comp.countable)} {comp.countable} surovin
+      </span>
     </p>
   ) : null;
 

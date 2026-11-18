@@ -132,11 +132,11 @@ nepřidává závislost. Rozsah času u **Doby** při importu bere dál horní m
 
 ---
 
-## Procházka 2026-11-11 — body 1–4 ✅ HOTOVO (2026-11-12), body 5–14 OTEVŘENÉ
+## Procházka 2026-11-11 — body 1–4, 6, 8, 10–14 ✅ HOTOVO, body 5, 7, 9 OTEVŘENÉ
 
 Procházka po novém vzhledu, jen mobil (375 px), světlý i tmavý režim, 8 zkušebních receptů +
 vestavěná databáze potravin. Desktop Martin odložil. Nevyzkoušeno: focení a galerie, export
-a obnova zálohy, sdílení. Body 5–14 Martin zatím nevybral – jsou to návrhy, ne schválená práce.
+a obnova zálohy, sdílení. Body 5, 7 a 9 Martin zatím nevybral – jsou to návrhy, ne schválená práce.
 Žádný nemění `stores()` ani nepřidává závislost.
 
 **Hotovo (commit e69e67c)**
@@ -146,7 +146,19 @@ a obnova zálohy, sdílení. Body 5–14 Martin zatím nevybral – jsou to náv
 3. Nákup: odškrtnutí bere celou výšku řádku; položky po receptech, nakoupené dole (`lib/shoppingGroups.ts`).
 4. Čitelnost: placeholder `stone-500` / tmavý `stone-400`, vedlejší text `stone-600`.
 
-**Mate**
+**Hotovo (2026-11-18)**
+- 6. Statistiky: pod Ø kalorie/porce „orientační“, když aspoň jeden započtený záznam má neúplné
+  napojení (`avgPortionKcalPartial` v `cookingStats.ts` + testy). Záznam bez kalorií neoznačuje.
+- 8. Recept bez surovin, postupu i textu: v hlavičce jen primární „Upravit“, Vařit se neukáže.
+- 10. Karta receptu: datum (upraveno / zapsáno / uvařeno) je vždy první v řádku metadat.
+- 11. Křížek u štítku má klikací plochu 32 × 32, štítek zůstal stejně vysoký.
+- 12. Kalorie: ikona `alert` místo „⚠“, „Orientační – započteno 6 ze 7 surovin“ (`czechFrom`
+  v `lib/plural.ts` volí z/ze), historie „orientační (6 ze 7 surovin)“; Napojit / Přeskočit /
+  Vrátit s velkým písmenem; „Cíl na porci“ bez „kcal“ v poli.
+- 13. Víc a záloha: velikost přes `formatNumber` („0,4 MB“).
+- 14. Porce: „z 4 · zpět“ je tlačítko 40 px vysoké, text `sm`, na jednom řádku.
+
+**Mate** (otevřené: 5, 7, 9)
 5. **Vložit recept má tři ukládací tlačítka.** Dvě modrá (Uložit v hlavičce, Rozebrat) a pod nimi
    „Uložit bez rozebrání“; není poznat, čím se liší od „Uložit“. „Jak na recept z Instagramu“
    vypadá jako karta, ne jako rozbalovací nápověda. Návrh: jedno primární tlačítko podle stavu
@@ -235,5 +247,5 @@ Velké stories jsou hotové. UC021 Týdenní plán je zahozený. V backlogu zůs
 **UC026 Chytřejší přenos** (OCR/hlas/URL — nová závislost, napřed se zeptat; text z jiných appek
 už řeší Sdílení do appky) a **UC027** (koliduje s architekturou zachycení). Další práce jsou drobná
 vylepšení z dogfoodingu a procházek appkou, ne nové stories. Procházky 2026-10-29 i 2026-10-31
-jsou hotové. Z procházky 2026-11-11 zbývají body 5–14 (čekají na Martinův výběr); odložené zůstává
+jsou hotové. Z procházky 2026-11-11 zbývají body 5, 7 a 9 (čekají na Martinův výběr); odložené zůstává
 vlastní písmo a boční panel na desktopu.
