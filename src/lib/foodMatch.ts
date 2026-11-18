@@ -1,6 +1,6 @@
 import type { Food, Recipe, RecipeItem } from '../db';
 import { parseLeadingQuantity } from './scale';
-import { normalizeForSearch } from './search';
+import { matchesQuery, normalizeForSearch } from './search';
 
 /**
  * Párování textu suroviny na potravinu (automatické napojení, UC-kalorie 2026-09-26).
@@ -279,6 +279,58 @@ export function bestFoodMatch(query: string, foods: readonly Food[]): Food | nul
     }
   }
   return best;
+}
+
+/**
+ * Předvyplnění hledání ve výběru potraviny: jen slova, která v databázi něco znamenají.
+ * „hrst strouhaného sýra navrch (kdo chce)" → „sýra" (přídavná jména a výplň bez shody
+ * zmizí). Když nesedí nic, zůstane název z `extractFoodQuery` bez doplňku za předložkou.
+ */
+export function pickerQuery(rawText: string, foods: readonly Food[]): string {
+  const words = extractFoodQuery(rawText).split(/\s+/).filter(Boolean);
+  const prepositionAt = words.findIndex((word) => PREPOSITIONS.has(normalizeForSearch(word)));
+  const head = prepositionAt > 0 ? words.slice(0, prepositionAt) : words;
+  const foodNames = foods.filter((food) => !food.deletedAt).map((food) => nameTokens(food.name));
+  const matchesName = (word: string, names: readonly string[]) =>
+    queryTokens(word).all.some((token) => names.some((name) => tokenMatches(token, name)));
+  const known = head.filter((word) => foodNames.some((names) => matchesName(word, names)));
+  if (known.length === 0) return head.join(' ');
+  // Víc slov nechat, jen když spolu sedí na jednu potravinu („olivového oleje"). Jinak
+  // poslední – v češtině je podstatné jméno za přívlastkem („strouhaného sýra" → „sýra").
+  const together = foodNames.some((names) => known.every((word) => matchesName(word, names)));
+  return together ? known.join(' ') : known[known.length - 1];
+}
+
+/**
+ * Hledání v seznamu potravin (výběr i záložka Potraviny). Jako `matchesQuery`, jen krátké
+ * slovo („sýr", „rýže", „med") chce shodu celého slova, pokud nějaká je – „sýr" pak nevrací
+ * „Pohanka (syrová)". Samotný obecný název má nahoře výchozí potravinu („sýr" → Eidam 30 %).
+ */
+export function searchFoods<T extends Pick<Food, 'name' | 'brand' | 'deletedAt'>>(
+  foods: readonly T[],
+  query: string,
+): T[] {
+  const haystack = (food: T) => `${food.name} ${food.brand ?? ''}`;
+  let results = foods.filter((food) => matchesQuery(haystack(food), query));
+  const tokens = normalizeForSearch(query).split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const base = stem(token);
+    if (base.length > 3) continue;
+    const wholeWord = results.filter((food) =>
+      normalizeForSearch(haystack(food))
+        .split(/[^a-z0-9]+/)
+        .some((word) => word === token || stem(word) === base),
+    );
+    if (wholeWord.length > 0) results = wholeWord;
+  }
+  if (tokens.length === 1) {
+    const defaultName = genericDefault(tokens[0])?.toLowerCase();
+    const preferred = defaultName
+      ? foods.find((food) => !food.deletedAt && food.name.toLowerCase() === defaultName)
+      : undefined;
+    if (preferred) results = [preferred, ...results.filter((food) => food !== preferred)];
+  }
+  return results;
 }
 
 /** Klíč pro „naučené" napojení: normalizovaný název potraviny z textu suroviny. */

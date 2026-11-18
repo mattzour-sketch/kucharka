@@ -20,6 +20,7 @@ import {
 import { clearImportDraft, getImportDraft, saveImportDraft, saveImportedRecipe } from './importDraftRepo';
 import ScreenHeader from '../../components/ui/ScreenHeader';
 import Button from '../../components/ui/Button';
+import Icon from '../../components/ui/Icon';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
 import { useAutoGrow } from '../../hooks/useAutoGrow';
 import TagInput from './TagInput';
@@ -46,9 +47,10 @@ interface DraftState {
 /** Návod k vložení (rozbalovací, ať nezdržuje). Sdílení do appky umí jen Android s nainstalovanou appkou. */
 function ImportHelp() {
   return (
-    <details className="mt-4 rounded-2xl bg-stone-100 px-4 py-1 text-sm text-stone-700 dark:bg-stone-900 dark:text-stone-300 [&[open]]:pb-4">
-      <summary className="flex min-h-10 cursor-pointer items-center font-semibold text-stone-700 dark:text-stone-200">
+    <details className="group mt-4 rounded-2xl bg-stone-100 px-4 py-1 text-sm text-stone-700 dark:bg-stone-900 dark:text-stone-300 [&[open]]:pb-4">
+      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 font-semibold text-stone-700 dark:text-stone-200 [&::-webkit-details-marker]:hidden">
         Jak na recept z Instagramu
+        <Icon name="expand" className="h-4 w-4 text-stone-500 transition group-open:rotate-180 dark:text-stone-400" />
       </summary>
       <p className="mt-2 font-semibold text-stone-900 dark:text-stone-100">Text z reelu</p>
       <ol className="mt-1 list-decimal space-y-1 pl-5">
@@ -388,9 +390,12 @@ export default function ImportRecipeScreen() {
         onBack={() => navigate('/')}
         title="Vložit recept"
         actions={
-          <Button role="primary" disabled={!preview || saving} onClick={handleSave}>
-            Uložit
-          </Button>
+          // Jedno primární tlačítko podle stavu: před rozebráním je to Rozebrat (pod polem).
+          preview ? (
+            <Button role="primary" disabled={saving} onClick={handleSave}>
+              Uložit
+            </Button>
+          ) : null
         }
       />
 
@@ -417,7 +422,10 @@ export default function ImportRecipeScreen() {
               })}
             >
               <span className="font-semibold">Vložený text</span>
-              <span className="shrink-0 text-stone-600 dark:text-stone-400">Zobrazit ▾</span>
+              <span className="flex shrink-0 items-center gap-1 text-stone-600 dark:text-stone-400">
+                Zobrazit
+                <Icon name="expand" className="h-4 w-4" />
+              </span>
             </button>
           ) : (
             <>
@@ -433,8 +441,12 @@ export default function ImportRecipeScreen() {
                 <Button role="secondary" onClick={() => void handlePasteFromClipboard()}>
                   Vložit ze schránky
                 </Button>
-                <Button role="primary" disabled={pasteText.trim() === ''} onClick={() => requestParse(pasteText)}>
-                  Rozebrat
+                <Button
+                  role={preview ? 'secondary' : 'primary'}
+                  disabled={pasteText.trim() === ''}
+                  onClick={() => requestParse(pasteText)}
+                >
+                  {preview ? 'Rozebrat znovu' : 'Rozebrat'}
                 </Button>
                 {/* Po rozebrání ukládá „Uložit" v hlavičce – druhé uložení vedle by mátlo. */}
                 {!preview ? (

@@ -132,7 +132,7 @@ nepřidává závislost. Rozsah času u **Doby** při importu bere dál horní m
 
 ---
 
-## Procházka 2026-11-11 — body 1–4, 6, 8, 10–14 ✅ HOTOVO, body 5, 7, 9 OTEVŘENÉ
+## Procházka 2026-11-11 — ✅ HOTOVO (všech 14 bodů)
 
 Procházka po novém vzhledu, jen mobil (375 px), světlý i tmavý režim, 8 zkušebních receptů +
 vestavěná databáze potravin. Desktop Martin odložil. Nevyzkoušeno: focení a galerie, export
@@ -158,7 +158,17 @@ a obnova zálohy, sdílení. Body 5, 7 a 9 Martin zatím nevybral – jsou to n�
 - 13. Víc a záloha: velikost přes `formatNumber` („0,4 MB“).
 - 14. Porce: „z 4 · zpět“ je tlačítko 40 px vysoké, text `sm`, na jednom řádku.
 
-**Mate** (otevřené: 5, 7, 9)
+**Hotovo (2026-11-18, druhá dávka)**
+- 5. Vložit: „Uložit“ v hlavičce až s náhledem; před rozebráním je jediné primární „Rozebrat“,
+  po něm sekundární „Rozebrat znovu“. Nápověda k Instagramu a „Zobrazit“ mají šipku (`Icon` `expand`).
+- 7. Výběr potraviny předvyplní jen slova, která v databázi něco znamenají (`pickerQuery`,
+  „hrst strouhaného sýra navrch“ → „sýra“). Hledání potravin (`searchFoods`, výběr i záložka
+  Potraviny): krátké slovo („sýr“, „rýže“, „med“) chce shodu celého slova, pokud nějaká je;
+  samotný obecný název má nahoře výchozí potravinu („sýr“ → Eidam 30 %). Testy proti celé databázi.
+- 9. Lišta „Vrátit zpět“ zalomí delší zprávu na dva řádky; volitelná druhá akce (`action`),
+  u „Přidáno do nákupu“ „Otevřít“ → nákupní seznam.
+
+**Mate**
 5. **Vložit recept má tři ukládací tlačítka.** Dvě modrá (Uložit v hlavičce, Rozebrat) a pod nimi
    „Uložit bez rozebrání“; není poznat, čím se liší od „Uložit“. „Jak na recept z Instagramu“
    vypadá jako karta, ne jako rozbalovací nápověda. Návrh: jedno primární tlačítko podle stavu
@@ -247,5 +257,5 @@ Velké stories jsou hotové. UC021 Týdenní plán je zahozený. V backlogu zůs
 **UC026 Chytřejší přenos** (OCR/hlas/URL — nová závislost, napřed se zeptat; text z jiných appek
 už řeší Sdílení do appky) a **UC027** (koliduje s architekturou zachycení). Další práce jsou drobná
 vylepšení z dogfoodingu a procházek appkou, ne nové stories. Procházky 2026-10-29 i 2026-10-31
-jsou hotové. Z procházky 2026-11-11 zbývají body 5, 7 a 9 (čekají na Martinův výběr); odložené zůstává
-vlastní písmo a boční panel na desktopu.
+jsou hotové, procházka 2026-11-11 taky (všech 14 bodů). Odložené zůstává vlastní písmo, boční
+panel na desktopu a hustší řádkový seznam Potravin (K úvaze u procházky 2026-11-11).

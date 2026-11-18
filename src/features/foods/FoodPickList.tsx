@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
-import { matchesQuery } from '../../lib/search';
+import { searchFoods } from '../../lib/foodMatch';
 import { formatNumber } from '../../lib/num';
 import QuickFoodForm from './QuickFoodForm';
 import Button from '../../components/ui/Button';
@@ -26,9 +26,7 @@ export default function FoodPickList({
     return all.filter((food) => !food.deletedAt).sort((a, b) => a.name.localeCompare(b.name, 'cs'));
   }, []);
   const loading = foods === undefined;
-  const results = (foods ?? []).filter((food) =>
-    matchesQuery(`${food.name} ${food.brand ?? ''}`, query),
-  );
+  const results = searchFoods(foods ?? [], query);
   const trimmedQuery = query.trim();
   const emptyDb = !loading && foods.length === 0;
 

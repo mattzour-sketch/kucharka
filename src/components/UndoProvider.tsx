@@ -84,8 +84,22 @@ export function UndoProvider({ children }: { children: ReactNode }) {
           style={{ bottom: `${bottom}px` }}
         >
           <div className="pointer-events-auto flex w-full max-w-sm items-center justify-between gap-3 rounded-2xl bg-stone-900 py-1.5 pl-4 pr-1.5 text-sm text-white shadow-lg dark:bg-stone-800 dark:ring-1 dark:ring-white/10">
-            <span className="min-w-0 truncate">{request.message}</span>
+            {/* Delší zpráva se zalomí na dva řádky, místo aby se ořízla. */}
+            <span className="line-clamp-2 min-w-0 py-1 leading-snug">{request.message}</span>
             <div className="flex shrink-0 items-center gap-1">
+              {request.action ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const run = request.action?.run;
+                    clear();
+                    run?.();
+                  }}
+                  className="flex min-h-9 items-center rounded-lg px-2 font-semibold text-brand-light transition hover:bg-white/10"
+                >
+                  {request.action.label}
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={() => void handleUndo()}

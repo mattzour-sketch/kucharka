@@ -160,7 +160,11 @@ export default function RecipeDetailScreen() {
       .map((item) => scaleQuantityText(item.rawText, scaleFactor));
     const ids = await addLinesToShopping(lines, recipe.name || null);
     if (ids.length > 0) {
-      showUndo({ message: `Přidáno do nákupu (${ids.length})`, undo: () => removeShoppingItems(ids) });
+      showUndo({
+        message: `Přidáno do nákupu (${ids.length})`,
+        undo: () => removeShoppingItems(ids),
+        action: { label: 'Otevřít', run: () => navigate('/nakup') },
+      });
     }
   }
 

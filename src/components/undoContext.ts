@@ -5,6 +5,8 @@ import { createContext, useContext } from 'react';
 export interface UndoRequest {
   message: string;
   undo: () => void | Promise<void>;
+  /** Druhá akce vedle „Vrátit zpět" (např. „Otevřít" nákupní seznam); lištu zavře. */
+  action?: { label: string; run: () => void };
 }
 
 export interface UndoContextValue {

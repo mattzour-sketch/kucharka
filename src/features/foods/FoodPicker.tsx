@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { extractFoodQuery } from '../../lib/foodMatch';
 import FoodPickList from './FoodPickList';
+import { usePickerQuery } from './usePickerQuery';
 import Button from '../../components/ui/Button';
 import { useBackToClose } from '../../hooks/useBackToClose';
 import { FIELD } from '../../components/ui/styles';
@@ -24,10 +23,7 @@ export default function FoodPicker({
   context?: string;
   initialQuery?: string;
 }) {
-  const [query, setQuery] = useState(() => (initialQuery ? extractFoodQuery(initialQuery) : ''));
-  const inputRef = useRef<HTMLInputElement>(null);
-  // Předvyplněný název označit, ať ho první písmeno přepíše.
-  useEffect(() => inputRef.current?.select(), []);
+  const { query, setQuery, inputRef } = usePickerQuery(initialQuery || undefined);
   useBackToClose(true, onClose);
   return (
     <div className="fixed inset-0 z-30 flex flex-col bg-white dark:bg-stone-950">

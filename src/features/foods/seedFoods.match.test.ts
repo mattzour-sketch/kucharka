@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Food, RecipeItem } from '../../db';
 import { planAutoLinks } from '../../lib/autoLink';
+import { pickerQuery, searchFoods } from '../../lib/foodMatch';
 import { parseRecipeText } from '../../lib/parseRecipe';
 import { IG_CINNAMON_ROLLS } from '../../lib/igSamples';
 import { basicFoodSeeds } from './seedFoods';
@@ -140,5 +141,34 @@ describe.each([
       '10g cinnamon': 'Skořice mletá',
       '45g casein vanilla protein powder': 'Protein prášek (kasein)',
     });
+  });
+});
+
+describe('výběr potraviny proti vestavěné databázi', () => {
+  const names = (query: string) => searchFoods(SEED_FOODS, query).map((food) => food.name);
+
+  it('předvyplní jen slova, která v databázi něco znamenají', () => {
+    expect(pickerQuery('hrst strouhaného sýra navrch (kdo chce)', SEED_FOODS)).toBe('sýra');
+    expect(pickerQuery('200 g strouhaného eidamu', SEED_FOODS)).toBe('eidamu');
+    expect(pickerQuery('2 lžíce olivového oleje', SEED_FOODS)).toBe('olivového oleje');
+    expect(pickerQuery('1 lžička prášku do pečiva', SEED_FOODS)).toBe('prášku');
+    // Nic nesedí → název bez množství, jako dřív.
+    expect(pickerQuery('2 kusy kumquatu na ozdobu', SEED_FOODS)).toBe('kumquatu');
+    expect(pickerQuery('3 kusy dračího ovoce', SEED_FOODS)).toBe('ovoce');
+  });
+
+  it('krátké slovo chce shodu celého slova: „sýr" nevrací syrové obiloviny', () => {
+    for (const query of ['sýr', 'sýra', 'syr']) {
+      const found = names(query);
+      expect(found[0]).toBe('Eidam 30 %');
+      expect(found).toContain('Tavený sýr');
+      expect(found).not.toContain('Pohanka (syrová)');
+      expect(found.some((name) => name.startsWith('Rýže'))).toBe(false);
+    }
+  });
+
+  it('delší dotaz hledá dál podle začátku slova', () => {
+    expect(names('syrov')).toContain('Pohanka (syrová)');
+    expect(names('sy').length).toBeGreaterThan(names('sýr').length);
   });
 });

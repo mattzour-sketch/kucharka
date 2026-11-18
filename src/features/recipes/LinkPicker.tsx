@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { extractFoodQuery } from '../../lib/foodMatch';
+import { useState } from 'react';
 import FoodPickList from '../foods/FoodPickList';
+import { usePickerQuery } from '../foods/usePickerQuery';
 import RecipePickList from './RecipePickList';
 import Button from '../../components/ui/Button';
 import Segmented from '../../components/ui/Segmented';
@@ -36,10 +36,7 @@ export default function LinkPicker({
   context?: string;
 }) {
   const [mode, setMode] = useState<Mode>(initialMode);
-  const [query, setQuery] = useState(() => (context ? extractFoodQuery(context) : ''));
-  const inputRef = useRef<HTMLInputElement>(null);
-  // Předvyplněný název označit, ať ho první písmeno přepíše.
-  useEffect(() => inputRef.current?.select(), []);
+  const { query, setQuery, inputRef } = usePickerQuery(context);
   useBackToClose(true, onClose);
 
   return (

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
-import { matchesQuery } from '../../lib/search';
+import { searchFoods } from '../../lib/foodMatch';
 import { formatNumber } from '../../lib/num';
 import { basicFoodCount, seedBasicFoods } from './seedFoods';
 import { rememberFoodsSearch } from './foodsReturn';
@@ -31,9 +31,7 @@ export default function FoodsScreen() {
   }, []);
 
   const loading = foods === undefined;
-  const results = (foods ?? []).filter((food) =>
-    matchesQuery(`${food.name} ${food.brand ?? ''}`, query),
-  );
+  const results = searchFoods(foods ?? [], query);
   const emptyDb = !loading && foods.length === 0;
   const trimmedQuery = query.trim();
 
