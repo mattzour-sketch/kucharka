@@ -28,6 +28,23 @@ describe('pairEditedLines', () => {
     expect(ids(pairEditedLines(typo, ['200 g mouky']))).toEqual(['a']);
   });
 
+  it('doplněné slovo nechá napojení (i se změnou množství)', () => {
+    const potatoes = [item('a', '800 g brambor', 0, 'brambory'), item('b', 'sůl', 1)];
+    expect(ids(pairEditedLines(potatoes, ['800 g brambor moučných', 'sůl']))).toEqual(['a', 'b']);
+    expect(ids(pairEditedLines(potatoes, ['1 kg brambor moučných', 'sůl']))).toEqual(['a', 'b']);
+    expect(ids(pairEditedLines(potatoes, ['sůl', 'trochu brambor na ozdobu']))).toEqual(['b', 'a']);
+  });
+
+  it('doplněný řádek dostane původní položku, i když je jinde nová stejná surovina', () => {
+    const butter = [item('a', 'máslo', 0, 'maslo')];
+    expect(ids(pairEditedLines(butter, ['olej', 'máslo na vymazání']))).toEqual([null, 'a']);
+  });
+
+  it('chybí-li slovo původního řádku, doplnění neplatí', () => {
+    const potatoes = [item('a', '800 g brambor', 0, 'brambory')];
+    expect(ids(pairEditedLines(potatoes, ['800 g mrkve a celeru']))).toEqual([null]);
+  });
+
   it('úplně jiná surovina je nová položka; smazaná zmizí', () => {
     expect(ids(pairEditedLines(existing, ['200 g mouky', '1 lžička skořice']))).toEqual(['a', null]);
   });

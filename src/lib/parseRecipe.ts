@@ -5,6 +5,7 @@ import {
   isMetaLine,
   isPromoLine,
   matchSectionMarker,
+  parseMetaPartsLine,
   parseServingsLine,
   parseTimeLine,
   stripLeadingBullet,
@@ -114,6 +115,18 @@ export function parseRecipeText(text: string): ParsedRecipe {
     if (isHashtagLine(line)) continue;
     if (isPromoLine(line)) {
       source ??= extractAuthorHandle(line);
+      continue;
+    }
+    // Víc údajů na řádku („Příprava: 2 hodiny | Porce: 6"): každá část zvlášť.
+    const metaParts = parseMetaPartsLine(line);
+    if (metaParts) {
+      if (metaParts.servings !== undefined) servings ??= metaParts.servings;
+      for (const entry of metaParts.times) {
+        if (entry.minutes === null) continue;
+        if (entry.kind === 'prep') prepTime ??= entry.minutes;
+        if (entry.kind === 'total') totalTime ??= entry.minutes;
+      }
+      if (metaParts.times.length > 0) classified.push({ kind: 'time', text: line });
       continue;
     }
     const lineServings = parseServingsLine(line);

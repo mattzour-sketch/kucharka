@@ -138,6 +138,12 @@ const PROMO_RES: RegExp[] = [
   /^oznac(?:te)?\s+(?:kamarad|nekoho|toho|tu)/,
   /^napis(?:te)?\s+(?:do koment|mi|v koment|komentar)/,
   /\b(?:odkaz|link|recept) (?:je )?v (?:mem |mym )?bio\b/,
+  // Patičky webů: „Dobrou chuť! Více receptů na našem webu.", „Odebírejte newsletter"…
+  /^dobrou chut\b/,
+  /^(?:bon appetit|enjoy)\W*$/,
+  /^(?:vice|dalsi) recept(?:u|y)\b/,
+  /^(?:odebirej(?:te)?|prihlas(?:te)? se k odberu)\b/,
+  /\bnewsletter/,
 ];
 
 /** Výzva / credit („Follow @x", „Save this…", „Comment X for…", „Link in bio", samotné „@x"). */
@@ -265,6 +271,28 @@ export function parseTimeLine(line: string): TimeEntry[] | null {
     if (entry) entries.push(entry);
   }
   return entries;
+}
+
+/**
+ * Řádek s víc údaji („Příprava: 2 hodiny | Porce: 6", „Porce: 4 · Celkový čas: 1 h"), kde je
+ * KAŽDÁ část porcemi nebo dobou. Jinak null – řádek se čte celý jako dřív.
+ */
+export function parseMetaPartsLine(line: string): { servings?: number; times: TimeEntry[] } | null {
+  const parts = line.split(/[|•·]/).filter((part) => part.trim() !== '');
+  if (parts.length < 2) return null;
+  let servings: number | undefined;
+  const times: TimeEntry[] = [];
+  for (const part of parts) {
+    const partServings = parseServingsLine(part);
+    if (partServings !== undefined) {
+      servings ??= partServings;
+      continue;
+    }
+    const entry = parseTimePart(part);
+    if (!entry) return null;
+    times.push(entry);
+  }
+  return servings === undefined ? { times } : { servings, times };
 }
 
 // „Macros per roll: …", „Macros 1 roll: …", „Calories: 150", „Nutrition (per serving): …" –

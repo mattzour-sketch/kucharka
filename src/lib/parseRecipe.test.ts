@@ -179,6 +179,30 @@ describe('parseRecipe – UC031 recept z Instagramu', () => {
     expect(parsed.instructions).toBe('1. Bake.');
   });
 
+  it.each([
+    ['Příprava: 2 hodiny | Porce: 6', 6, 120],
+    ['Porce: 4 · Celkový čas: 45 min', 4, 45],
+    ['Prep: 10 min • Total time: 1 h • Serves 2', 2, 60],
+  ])('řádek s víc údaji „%s" dá porce i dobu', (line, servings, minutes) => {
+    const parsed = parseRecipeText(`Guláš\n${line}\n\nSuroviny:\n- maso\n\nPostup:\nDus.`);
+    expect(parsed.servings).toBe(servings);
+    expect(parsed.prepMinutes).toBe(minutes);
+    expect(parsed.ingredients).toEqual(['maso']);
+    expect(parsed.instructions).toBe('Dus.');
+  });
+
+  it('patička webu není krok postupu', () => {
+    const parsed = parseRecipeText(
+      'Bábovka\nSuroviny:\n- mouka\nPostup:\nUmíchej těsto.\nPeč 50 min.\n\nDobrou chuť! Více receptů na našem webu.',
+    );
+    expect(parsed.instructions).toBe('Umíchej těsto.\nPeč 50 min.');
+  });
+
+  it('řádek s oddělovačem, kde jedna část není údaj, se čte jako dřív', () => {
+    const parsed = parseRecipeText('Guláš\nPorce: 4 | moje oblíbené\n\nSuroviny:\n- maso');
+    expect(parsed.servings).toBe(4);
+  });
+
   it.each(['Divide into 8 portions.', 'Rozkrojte na 8 porcí.'])(
     'číslo porcí v kroku postupu se nebere: %s',
     (step) => {

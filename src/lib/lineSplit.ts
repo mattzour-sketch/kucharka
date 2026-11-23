@@ -136,20 +136,23 @@ export function splitSentences(line: string): string[] {
 
 /** Slovesa a spojky, které po čárce začínají další krok (bez diakritiky, celé slovo). */
 const STEP_START_WORDS = new Set([
-  'dej', 'dat', 'nech', 'nechte', 'vloz', 'vlozte', 'slij', 'vlij', 'osol', 'pak', 'potom',
+  'dej', 'dat', 'nech', 'nechte', 'vloz', 'vlozte', 'slij', 'vlij', 'pak', 'potom',
   'pote', 'nakonec', 'nasledne', 'mezitim',
+  // Krátké tvary, které by jako kmen chytaly i jiná slova („vař" ≠ „vařečka", „peč" ≠ „pečivo").
+  'var', 'vari', 'varime', 'varte', 'pec', 'pecte', 'dus', 'duste',
 ]);
 /** Kmeny sloves vaření (začátek slova bez diakritiky). Příčestí odfiltruje koncovka. */
 const STEP_VERB_STEMS = [
   'prid', 'smaz', 'osmaz', 'orest', 'restuj', 'restov', 'uvar', 'povar', 'pect', 'upect',
   'opect', 'zapect', 'pecem', 'nechat', 'nechej', 'zamich', 'promich', 'vmich', 'smich', 'nakraj',
-  'pokraj', 'zalij', 'zalit', 'prelij', 'prelit', 'opepr', 'vlozit', 'vlozim', 'podavej', 'podavat',
+  'pokraj', 'zalij', 'zalit', 'prelij', 'prelit', 'opepr', 'vlozit', 'vlozim',
   'rozpal', 'rozehr', 'nastrouh', 'vymack', 'rozmack', 'posyp', 'ozdob', 'ochut', 'dochut',
   'scedit', 'sced', 'vyndej', 'vyndat', 'vyjm', 'vyklop', 'vysleh', 'usleh', 'dusit', 'dusim',
   'podus', 'zadus', 'vypn', 'stahn', 'odstav', 'prikryj', 'prikryt', 'zakryj', 'zakryt', 'obrat',
   'otoc', 'vyval', 'vytvar', 'tvaruj', 'namoc', 'zahrej', 'ohrej', 'zahrat', 'ohrat', 'privest',
   'prived', 'zahust', 'zapraz', 'vlit', 'oloup', 'nasek', 'vychlad', 'zchlad', 'nalij', 'nalit',
-  'rozpust', 'rozval',
+  'rozpust', 'rozval', 'osol', 'okoren', 'rozmix', 'mixuj', 'nasyp', 'vsyp', 'upec', 'opec',
+  'zapec', 'osus', 'rozdel', 'podav', 'servir', 'rozlij',
 ];
 /**
  * Koncovky přídavných jmen z příčestí („nakrájenou cibuli", „rozpuštěné máslo", „prolité")

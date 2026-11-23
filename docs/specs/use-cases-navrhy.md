@@ -203,6 +203,55 @@ neviděl na telefonu.
 
 ---
 
+## Procházka 2026-11-18 — body 1–4 ✅ HOTOVO, drobnosti 5–8 čekají na výběr
+
+Mobil 375 px, tmavý režim, 6 zkušebních receptů + vestavěná databáze potravin. Těžiště: hlavní
+úloha (diktovaný recept), Vložit z webu, úprava napojeného receptu, vaření až po Hotovo.
+Nevyzkoušeno: desktop (odložený), světlý režim, fotky, export a obnova, sdílení, zvonění časovače.
+Žádný bod nemění `stores()` ani nepřidává závislost.
+
+**Hotovo (2026-11-23)**
+- 1. `splitClauses` zná vař / vaříme, okořeň, rozmixuj, nasyp, osol(íme), upeč / opeč, duš, osuš,
+  rozděl, podáváme… Krátké tvary („vař", „peč", „duš") jen jako celé slovo, ať „vařečkou" ani
+  „pečivo" krok nezačnou. Test na pěti diktátech.
+- 2. Řádek, jehož každá část (podle `|`, `·`, `•`) je porcemi nebo dobou, se čte po částech
+  (`parseMetaPartsLine`): „Příprava: 2 hodiny | Porce: 6" dá Dobu 120 i Porce 6.
+- 3. `isPromoLine`: „Dobrou chuť…", „Více / Další receptů…", odebírejte, přihlaste se k odběru,
+  newsletter, samotné „Enjoy!" / „Bon appétit!". Jen celý řádek (věta „Podávej. Dobrou chuť!" zůstane).
+- 4. `pairEditedLines`: řádek, který obsahuje všechna slova původního, si nechá položku, napojení
+  i gramy (i při změně množství, „800 g brambor" → „1 kg brambor moučných").
+
+**Mate / chyby**
+1. **Diktovaný postup se nerozdělí na kroky.** „brambory nastrouhej a vymačkej, přidej vejce mouku
+   a česnek, okořeň a smaž na sádle…“ zůstane jeden krok (nabídka „Rozdělit“ se neukáže) a ve vaření
+   je pak jeden dlouhý krok. `splitClauses` nezná běžná slovesa a tvary: vař / vaříme, okořeň,
+   rozmixuj, nasyp / nasypeme, osolíme (zná jen „osol“), upeč / opeč (zná „upect“), duš (zná
+   „dusit“), osuš, rozděl. Ze čtyř zkušebních diktátů nerozdělil ani jeden.
+   Návrh: doplnit kmeny a tvary 1. os. mn. č. v `lib/lineSplit.ts` + test na sadě diktovaných vět.
+2. **Vložit: porce z řádku s více údaji se ztratí.** „Příprava: 2 hodiny | Porce: 6“ dá Dobu 120,
+   ale Porce zůstanou prázdné – řádek se celý vezme jako čas. Návrh: řádek metadat rozdělit
+   podle `|`, `·`, `•` a číst každou část zvlášť (`lib/parseRecipe.ts` + test).
+3. **Vložit: patička webu je krok postupu.** „Dobrou chuť! Více receptů na našem webu.“ přidá
+   šestý krok. Výzvy z IG se už zahazují, webové patičky ne. Návrh: rozšířit `isPromoLine`
+   (dobrou chuť, více receptů, odebírejte, newsletter…), jen pro samostatný řádek.
+4. **Doplnění slova k surovině odpojí potravinu.** „800 g brambor“ → „800 g brambor moučných“
+   v Upravit zahodí napojení i gramy; oprava překlepu a změna množství napojení drží. Ručně
+   vybraná potravina se tak ztratí. Návrh: `pairEditedLines` spáruje i řádek, který obsahuje
+   všechna slova původního (`lib/itemPairing.ts` + test).
+
+**Drobnosti**
+5. Detail bez porcí: čipy „Pro kolik porcí? 1–6“ se na 375 px zalomí a „6“ zůstane sama na
+   druhém řádku. Návrh: popisek nad čipy, čipy v jednom řádku.
+6. Nový recept: hned pod názvem je pole Datum, až za ním Doba a Porce. Při diktování se nemění.
+   Návrh: Datum dolů pod Štítky.
+7. Detail bez fotky: „Vyfotit“ a „Z galerie“ stojí mezi názvem a Surovinami u každého receptu.
+   Návrh: přesunout je dolů k Sdílet / Duplikovat / Do nákupu (dvě tlačítka na dotyku zůstanou).
+8. Uvozovky: asi deset textů začíná „ a končí rovnou " – prázdné Statistiky („Hotovo"),
+   Víc („Systém"), prázdný detail („Upravit"), nápověda ve Vložit, „lžíce" u potraviny, hlášky
+   „nerozumím …" u Doby a Porcí. Návrh: sjednotit na „…“.
+
+---
+
 ## UC027 — Našeptávač potravin už při psaní receptu ⏸ PARKOVIŠTĚ
 
 > Pozn. 2026-09-08: Po přečtení `RecipeEditScreen` zaparkováno. Obrazovka psaní jsou dvě prostá
@@ -257,5 +306,6 @@ Velké stories jsou hotové. UC021 Týdenní plán je zahozený. V backlogu zůs
 **UC026 Chytřejší přenos** (OCR/hlas/URL — nová závislost, napřed se zeptat; text z jiných appek
 už řeší Sdílení do appky) a **UC027** (koliduje s architekturou zachycení). Další práce jsou drobná
 vylepšení z dogfoodingu a procházek appkou, ne nové stories. Procházky 2026-10-29 i 2026-10-31
-jsou hotové, procházka 2026-11-11 taky (všech 14 bodů). Odložené zůstává vlastní písmo, boční
+jsou hotové, procházka 2026-11-11 taky (všech 14 bodů). Procházka 2026-11-18 má body 1–4
+hotové, drobnosti 5–8 čekají na výběr. Odložené zůstává vlastní písmo, boční
 panel na desktopu a hustší řádkový seznam Potravin (K úvaze u procházky 2026-11-11).

@@ -1,6 +1,7 @@
 import type { RecipeItem } from '../db';
 import { learnedKey } from './foodMatch';
 import { isIngredientHeading } from './ingredientSection';
+import { normalizeForSearch } from './search';
 
 /**
  * Párování řádků surovin po úpravě receptu na existující položky (2026-10-01). Díky tomu
@@ -8,11 +9,26 @@ import { isIngredientHeading } from './ingredientSection';
  * i napojení. Čistá logika. Pořadí:
  * 1) stejný text (jako dřív),
  * 2) stejný název potraviny („200 g mouky" → „250 g mouky"),
- * 3) velmi podobný text – překlep („mukoy" → „mouky").
+ * 3) doplněné slovo – nový řádek obsahuje všechna slova původního („800 g brambor" →
+ *    „800 g brambor moučných", i se změnou množství),
+ * 4) velmi podobný text – překlep („mukoy" → „mouky").
  * Nadpis sekce se páruje jen s nadpisem. Úplně jiná surovina se nespáruje (nová položka).
  */
 
 const MIN_SIMILARITY = 0.75;
+
+/** Slova řádku (bez diakritiky, malými písmeny), jen ze dvou a víc písmen – „g", „ks" čísla ne. */
+function words(text: string): Set<string> {
+  return new Set(normalizeForSearch(text).match(/\p{L}{2,}/gu) ?? []);
+}
+
+/** Nový řádek obsahuje všechna slova původního – jen doplněné slovo („800 g brambor moučných"). */
+function extendsLine(line: string, original: string): boolean {
+  const originalWords = words(original);
+  if (originalWords.size === 0) return false;
+  const lineWords = words(line);
+  return [...originalWords].every((word) => lineWords.has(word));
+}
 
 function levenshtein(a: string, b: string): number {
   const row = Array.from({ length: b.length + 1 }, (_, index) => index);
@@ -69,10 +85,12 @@ export function pairEditedLines(existing: readonly RecipeItem[], lines: readonly
     for (const item of existing) {
       if (used.has(item.id) || isIngredientHeading(item.rawText) !== heading) continue;
       const sameFood = key !== '' && learnedKey(item.rawText) === key;
+      const extended = !heading && extendsLine(line, item.rawText);
       const similarity = textSimilarity(line, item.rawText);
-      if (!sameFood && similarity < MIN_SIMILARITY) continue;
-      // Stejný název má přednost; při shodě rozhodne podobnost a blízkost pořadí.
-      const score = (sameFood ? 2 : 1) + similarity - Math.abs(item.sortOrder - index) * 0.01;
+      if (!sameFood && !extended && similarity < MIN_SIMILARITY) continue;
+      // Stejný název má přednost, pak doplněný řádek; při shodě rozhodne podobnost a blízkost pořadí.
+      const level = sameFood ? 2 : extended ? 1.5 : 1;
+      const score = level + similarity - Math.abs(item.sortOrder - index) * 0.01;
       if (score > bestScore) {
         best = item;
         bestScore = score;

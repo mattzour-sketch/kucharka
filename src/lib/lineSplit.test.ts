@@ -249,6 +249,40 @@ describe('proposeStepSplit', () => {
   });
 });
 
+describe('proposeStepSplit – diktované postupy (procházka 2026-11-18)', () => {
+  const cases: [string, string[]][] = [
+    [
+      'brambory nastrouhej a vymačkej, přidej vejce mouku a česnek, okořeň a smaž na sádle dozlatova',
+      ['brambory nastrouhej a vymačkej', 'přidej vejce mouku a česnek', 'okořeň a smaž na sádle dozlatova'],
+    ],
+    [
+      'těstoviny vař v osolené vodě, mezitím rozpal pánev, nasyp slaninu, osolíme opepříme a vmícháme těstoviny',
+      ['těstoviny vař v osolené vodě', 'mezitím rozpal pánev', 'nasyp slaninu', 'osolíme opepříme a vmícháme těstoviny'],
+    ],
+    [
+      'zeleninu nakrájej, duš na másle doměkka, zalij vývarem, rozmixuj a dochuť',
+      ['zeleninu nakrájej', 'duš na másle doměkka', 'zalij vývarem', 'rozmixuj a dochuť'],
+    ],
+    [
+      'maso osuš, okořeň, upeč v troubě hodinu, rozděl na porce a podáváme s rýží',
+      ['maso osuš', 'okořeň', 'upeč v troubě hodinu', 'rozděl na porce a podáváme s rýží'],
+    ],
+    [
+      'polévku vaříme 20 minut, nasypeme nudle, vaříme ještě 5 minut, opečeme topinky',
+      ['polévku vaříme 20 minut', 'nasypeme nudle', 'vaříme ještě 5 minut', 'opečeme topinky'],
+    ],
+  ];
+  it.each(cases)('%s', (line, steps) => {
+    expect(proposeStepSplit(line)?.text).toBe(steps.join('\n'));
+  });
+
+  it('podstatná jména a příčestí s podobným začátkem krok nezačínají', () => {
+    expect(
+      proposeStepSplit('Na talíř dej rýži, vařečkou zamíchej, pečivo, osolené brambory, upečené maso'),
+    ).toBeNull();
+  });
+});
+
 describe('popisky nabídky', () => {
   it('suroviny: 2–4 „suroviny", 5+ „surovin"', () => {
     expect(ingredientSplitLabel(2)).toBe('Rozdělit na 2 suroviny');

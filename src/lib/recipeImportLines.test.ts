@@ -144,6 +144,14 @@ describe('isPromoLine', () => {
     'Označ kamaráda, se kterým to uvaříš',
     'Napiš do komentářů RECEPT',
     'Celý recept v bio',
+    'Dobrou chuť!',
+    'Dobrou chuť! Více receptů na našem webu.',
+    'Více receptů najdete na www.example.cz',
+    'Další recepty na našem webu',
+    'Odebírejte náš newsletter',
+    'Přihlaste se k odběru novinek',
+    'Enjoy!',
+    'Bon appétit!',
   ])('ano: %s', (line) => {
     expect(isPromoLine(line)).toBe(true);
   });
@@ -159,6 +167,9 @@ describe('isPromoLine', () => {
     'Uložte si těsto přes noc do lednice.',
     'Sledujte, aby se omáčka nepřipálila.',
     'Dej péct na 180 °C.',
+    'Dobře promíchej a podávej.',
+    'Podávej teplé. Dobrou chuť!',
+    'Enjoy with a cup of tea.',
   ])('ne: %s', (line) => {
     expect(isPromoLine(line)).toBe(false);
   });
