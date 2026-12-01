@@ -43,7 +43,7 @@ function snapshotOf(
  * IndexedDB (SPEC 6.2). Uložit jde kdykoliv, povinný je jen název – ten se
  * v nouzi odvodí z textu.
  */
-/** Malé pole v řádku pod názvem (Datum, Doba, Porcí): popisek a hodnota v jedné plošce. */
+/** Malé pole (Doba, Porcí pod názvem; Datum pod štítky): popisek a hodnota v jedné plošce. */
 const META_FIELD =
   'flex h-10 items-center gap-2 rounded-lg bg-stone-900/[0.06] px-3 ring-brand/50 transition focus-within:ring-2 dark:bg-white/[0.08] dark:ring-brand-light/60';
 
@@ -300,16 +300,6 @@ export default function RecipeEditScreen() {
         />
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
           <span className={META_FIELD}>
-            <label htmlFor="capturedOn">Datum</label>
-            <input
-              id="capturedOn"
-              type="date"
-              value={capturedOn}
-              onChange={(event) => setCapturedOn(event.target.value)}
-              className="bg-transparent font-medium text-stone-900 outline-none dark:text-stone-100"
-            />
-          </span>
-          <span className={META_FIELD}>
             <label htmlFor="prep">Doba</label>
             <input
               id="prep"
@@ -370,6 +360,20 @@ export default function RecipeEditScreen() {
         <label className={cx(LABEL, 'mt-4')}>Štítky</label>
         <div className="mt-1.5">
           <TagInput value={tags} onChange={setTags} suggestions={tagSuggestions} />
+        </div>
+
+        {/* Datum se při zachycení skoro nemění – stojí až za vším, co se diktuje. */}
+        <div className="mt-4 flex text-sm text-stone-600 dark:text-stone-400">
+          <span className={META_FIELD}>
+            <label htmlFor="capturedOn">Datum</label>
+            <input
+              id="capturedOn"
+              type="date"
+              value={capturedOn}
+              onChange={(event) => setCapturedOn(event.target.value)}
+              className="bg-transparent font-medium text-stone-900 outline-none dark:text-stone-100"
+            />
+          </span>
         </div>
 
         <p className="py-3 text-center text-xs text-stone-600 dark:text-stone-400">

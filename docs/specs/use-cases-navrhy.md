@@ -203,7 +203,7 @@ neviděl na telefonu.
 
 ---
 
-## Procházka 2026-11-18 — body 1–4 ✅ HOTOVO, drobnosti 5–8 čekají na výběr
+## Procházka 2026-11-18 — ✅ HOTOVO (všech 8 bodů)
 
 Mobil 375 px, tmavý režim, 6 zkušebních receptů + vestavěná databáze potravin. Těžiště: hlavní
 úloha (diktovaný recept), Vložit z webu, úprava napojeného receptu, vaření až po Hotovo.
@@ -220,6 +220,13 @@ Nevyzkoušeno: desktop (odložený), světlý režim, fotky, export a obnova, sd
   newsletter, samotné „Enjoy!" / „Bon appétit!". Jen celý řádek (věta „Podávej. Dobrou chuť!" zůstane).
 - 4. `pairEditedLines`: řádek, který obsahuje všechna slova původního, si nechá položku, napojení
   i gramy (i při změně množství, „800 g brambor" → „1 kg brambor moučných").
+
+**Hotovo (2026-12-01)**
+- 5. „Pro kolik porcí?“ je popisek nad čipy, čipy 1–6 stojí v jednom řádku i na 375 px.
+- 6. Datum v Novém receptu / Upravit je až pod Štítky (Doba a Porce zůstaly pod názvem).
+- 7. Recept bez fotky má Vyfotit / Z galerie dole nad Sdílet / Duplikovat / Do nákupu; s fotkou
+  zůstává malé přidání u náhledů.
+- 8. Uvozovky v UI sjednocené na „…“ (11 textů, komentáře v kódu beze změny).
 
 **Mate / chyby**
 1. **Diktovaný postup se nerozdělí na kroky.** „brambory nastrouhej a vymačkej, přidej vejce mouku
@@ -306,6 +313,6 @@ Velké stories jsou hotové. UC021 Týdenní plán je zahozený. V backlogu zůs
 **UC026 Chytřejší přenos** (OCR/hlas/URL — nová závislost, napřed se zeptat; text z jiných appek
 už řeší Sdílení do appky) a **UC027** (koliduje s architekturou zachycení). Další práce jsou drobná
 vylepšení z dogfoodingu a procházek appkou, ne nové stories. Procházky 2026-10-29 i 2026-10-31
-jsou hotové, procházka 2026-11-11 taky (všech 14 bodů). Procházka 2026-11-18 má body 1–4
-hotové, drobnosti 5–8 čekají na výběr. Odložené zůstává vlastní písmo, boční
+jsou hotové, procházka 2026-11-11 taky (všech 14 bodů). Procházka 2026-11-18 je hotová
+celá (body 5–8 dne 2026-12-01). Odložené zůstává vlastní písmo, boční
 panel na desktopu a hustší řádkový seznam Potravin (K úvaze u procházky 2026-11-11).

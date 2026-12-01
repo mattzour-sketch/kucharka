@@ -308,42 +308,45 @@ export default function RecipeDetailScreen() {
         </div>
 
         {/* První fotka je tvář receptu (stejná jako v seznamu); další jsou malé náhledy.
-            Přidání fotky je vždy jen malé tlačítko, ať neodsouvá suroviny. */}
+            Přidání další fotky je malé tlačítko u náhledů. Recept bez fotky má přidání
+            dole u Sdílet, ať mezi názvem a surovinami nic nestojí. */}
         {photos.length > 0 ? (
-          <PhotoThumb blob={photos[0].blob} hero onClick={() => setViewingPhotoId(photos[0].id)} />
+          <>
+            <PhotoThumb blob={photos[0].blob} hero onClick={() => setViewingPhotoId(photos[0].id)} />
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {photos.slice(1).map((photo) => (
+                <PhotoThumb
+                  key={photo.id}
+                  blob={photo.blob}
+                  onClick={() => setViewingPhotoId(photo.id)}
+                />
+              ))}
+              {photoSources.map((source) => (
+                <FilterChip key={source.key} active={false} onClick={() => source.ref.current?.click()}>
+                  <Icon name={source.icon} className="-ml-0.5 h-4 w-4" />
+                  {source.label}
+                </FilterChip>
+              ))}
+            </div>
+          </>
         ) : null}
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          {photos.slice(1).map((photo) => (
-            <PhotoThumb
-              key={photo.id}
-              blob={photo.blob}
-              onClick={() => setViewingPhotoId(photo.id)}
-            />
-          ))}
-          {photoSources.map((source) => (
-            <FilterChip key={source.key} active={false} onClick={() => source.ref.current?.click()}>
-              <Icon name={source.icon} className="-ml-0.5 h-4 w-4" />
-              {source.label}
-            </FilterChip>
-          ))}
-          {/* Foťák zvlášť: s `capture` mobil otevře rovnou fotoaparát a galerii nenabídne. */}
-          <input
-            ref={cameraRef}
-            type="file"
-            accept="image/*"
-            capture="environment"
-            className="hidden"
-            onChange={onPhotoInput}
-          />
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            multiple
-            className="hidden"
-            onChange={onPhotoInput}
-          />
-        </div>
+        {/* Foťák zvlášť: s `capture` mobil otevře rovnou fotoaparát a galerii nenabídne. */}
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          onChange={onPhotoInput}
+        />
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+          onChange={onPhotoInput}
+        />
 
         {hasIngredients ? (
           <section className="mt-5">
@@ -398,13 +401,16 @@ export default function RecipeDetailScreen() {
               )}
             </ul>
             {!recipe.servings ? (
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-sm text-stone-600 dark:text-stone-400">Pro kolik porcí?</span>
-                {SERVINGS_CHOICES.map((count) => (
-                  <FilterChip key={count} active={false} onClick={() => void handleSetServings(count)}>
-                    {count}
-                  </FilterChip>
-                ))}
+              // Popisek nad čipy: vedle sebe by se na 375 px poslední čip zalomil sám.
+              <div className="mt-3">
+                <p className="text-sm text-stone-600 dark:text-stone-400">Pro kolik porcí?</p>
+                <div className="mt-1.5 flex gap-1.5">
+                  {SERVINGS_CHOICES.map((count) => (
+                    <FilterChip key={count} active={false} onClick={() => void handleSetServings(count)}>
+                      {count}
+                    </FilterChip>
+                  ))}
+                </div>
               </div>
             ) : null}
           </section>
@@ -442,7 +448,7 @@ export default function RecipeDetailScreen() {
         ) : null}
 
         {isEmpty ? (
-          <p className="mt-5 text-stone-600 dark:text-stone-400">Zatím bez obsahu. Klepni na „Upravit" nebo přidej fotku.</p>
+          <p className="mt-5 text-stone-600 dark:text-stone-400">Zatím bez obsahu. Klepni na „Upravit“ nebo přidej fotku.</p>
         ) : null}
 
         <section className="mt-8">
@@ -454,7 +460,7 @@ export default function RecipeDetailScreen() {
               onKeyDown={(event) => {
                 if (event.key === 'Enter') handleAddNote();
               }}
-              placeholder={'poznámka k receptu (např. „příště míň soli")'}
+              placeholder={'poznámka k receptu (např. „příště míň soli“)'}
               className="h-10 min-w-0 flex-1 rounded-xl bg-stone-100 px-3 text-base outline-none placeholder:text-stone-500 focus-visible:ring-2 focus-visible:ring-brand/50 dark:bg-stone-900 dark:placeholder:text-stone-400 dark:focus-visible:ring-brand-light/60"
             />
             <Button role="secondary" onClick={handleAddNote}>
@@ -587,7 +593,17 @@ export default function RecipeDetailScreen() {
           </section>
         ) : null}
 
-        <div className="mt-8 flex gap-2">
+        {photos.length === 0 ? (
+          <div className="mt-8 flex gap-2">
+            {photoSources.map((source) => (
+              <Button key={source.key} role="secondary" fullWidth onClick={() => source.ref.current?.click()}>
+                <Icon name={source.icon} className="h-4 w-4" />
+                {source.label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
+        <div className={cx('flex gap-2', photos.length === 0 ? 'mt-2' : 'mt-8')}>
           <Button role="secondary" fullWidth onClick={() => void handleShare()}>
             Sdílet
           </Button>

@@ -56,18 +56,18 @@ function ImportHelp() {
       <ol className="mt-1 list-decimal space-y-1 pl-5">
         <li>Zastav reel, případně rozbal popisek.</li>
         <li>Podrž spodní lištu (Circle to Search), označ text → Kopírovat.</li>
-        <li>Tady „Vložit ze schránky" → zkontroluj náhled → Uložit.</li>
+        <li>Tady „Vložit ze schránky“ → zkontroluj náhled → Uložit.</li>
       </ol>
       <p className="mt-3 font-semibold text-stone-900 dark:text-stone-100">Jen odkaz</p>
       <ol className="mt-1 list-decimal space-y-1 pl-5">
         <li>V Instagramu Sdílet → Kuchařka, nebo Kopírovat odkaz a vložit sem.</li>
-        <li>„Uložit odkaz na později" → recept s klikacím odkazem, text doplníš přes Upravit.</li>
+        <li>„Uložit odkaz na později“ → recept s klikacím odkazem, text doplníš přes Upravit.</li>
       </ol>
       <p className="mt-3 font-semibold text-stone-900 dark:text-stone-100">Dobré vědět</p>
       <ul className="mt-1 list-disc space-y-1 pl-5">
         <li>Text z WhatsAppu, Keepu nebo webu: Sdílet → Kuchařka.</li>
         <li>Sdílení do Kuchařky jde jen na Androidu s nainstalovanou appkou. Na iPhonu podrž text na snímku obrazovky → Kopírovat.</li>
-        <li>Když se recept rozebere špatně, uprav náhled, nebo „Uložit bez rozebrání".</li>
+        <li>Když se recept rozebere špatně, uprav náhled, nebo „Uložit bez rozebrání“.</li>
         <li>Originál vloženého textu zůstane u receptu v poznámce.</li>
       </ul>
     </details>
@@ -477,7 +477,7 @@ export default function ImportRecipeScreen() {
                 ref={nameRef}
                 value={preview.name}
                 onChange={(event) => updateField('name', event.target.value)}
-                placeholder={`Název – jinak „${fallbackImportName(preview.source)}"`}
+                placeholder={`Název – jinak „${fallbackImportName(preview.source)}“`}
                 aria-label="Název receptu"
                 className="mt-3 w-full border-b border-stone-200 bg-transparent py-2 text-2xl font-bold tracking-tight outline-none placeholder:font-semibold placeholder:text-stone-500 focus:border-brand dark:border-stone-700 dark:placeholder:text-stone-400 dark:focus:border-brand-light"
               />

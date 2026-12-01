@@ -39,7 +39,7 @@ export default function StatisticsScreen() {
         {stats.totalCooks === 0 ? (
           <EmptyState
             title="Zatím žádná historie vaření"
-            description={'Uvař recept a dej „Hotovo", ať se sem něco zapíše.'}
+            description={'Uvař recept a dej „Hotovo“, ať se sem něco zapíše.'}
           />
         ) : (
           <>

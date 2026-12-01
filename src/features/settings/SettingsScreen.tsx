@@ -69,7 +69,7 @@ export default function SettingsScreen() {
 
         <section className={cardClass({ className: 'mt-3' })}>
           <h2 className="font-bold">Vzhled</h2>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">Motiv aplikace. „Systém" se řídí telefonem.</p>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">Motiv aplikace. „Systém“ se řídí telefonem.</p>
           <div className="mt-2">
             <Segmented
               value={theme}

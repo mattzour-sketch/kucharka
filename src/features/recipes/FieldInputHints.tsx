@@ -3,9 +3,9 @@ import { parsePrepInput, parseServingsInput } from '../../lib/fieldInput';
 /** „Nerozumím" pod poli Doba a Porcí – hned, ne až po uložení prázdné hodnoty. */
 export default function FieldInputHints({ prep, servings }: { prep: string; servings: string }) {
   const lines: string[] = [];
-  if (parsePrepInput(prep) === 'invalid') lines.push(`Doba: nerozumím „${prep.trim()}", napiš minuty (např. 90).`);
+  if (parsePrepInput(prep) === 'invalid') lines.push(`Doba: nerozumím „${prep.trim()}“, napiš minuty (např. 90).`);
   if (parseServingsInput(servings) === 'invalid') {
-    lines.push(`Porce: nerozumím „${servings.trim()}", napiš jedno číslo.`);
+    lines.push(`Porce: nerozumím „${servings.trim()}“, napiš jedno číslo.`);
   }
   if (lines.length === 0) return null;
   return (

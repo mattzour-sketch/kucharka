@@ -215,7 +215,7 @@ export default function FoodEditScreen() {
             </Button>
           </div>
           <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
-            Např. „lžíce" = 15 g. Pak jde surovinu zadat v mírách místo gramů.
+            Např. „lžíce“ = 15 g. Pak jde surovinu zadat v mírách místo gramů.
           </p>
           {portions.length > 0 ? (
             <ul className="mt-2 flex flex-col gap-2">
