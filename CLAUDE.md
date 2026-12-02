@@ -163,6 +163,9 @@ ověřit přes `react-dom/server` (`renderToStaticMarkup`) v `.test.ts`.
 
 ## Git
 
+- **Commity dělej sám, bez ptaní:** hotovou a ověřenou změnu (testy prošly, reviewer ji
+  pustil) rovnou commitni — jen soubory té změny, jedna logická změna = jeden commit. Cizí
+  rozdělanou práci v pracovní složce do commitu nepřibaluj. Push jen na výslovnou žádost.
 - Vlastní repo, větev `main`, remote `origin` (GitHub `mattzour-sketch/kucharka`). Push jen
   na výslovnou žádost uživatele.
 - Commit zprávy píše projekt česky (drž se historie repa).
