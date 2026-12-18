@@ -1,6 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { UndoContext, type UndoRequest } from './undoContext';
 import Icon from './ui/Icon';
+import { cx } from './ui/cx';
+import { TAB_RAIL } from './ui/layout';
+import { TAB_PATHS } from './TabLayout';
 
 /**
  * Globální lišta „Vrátit zpět" po smazání. Je nad routerem, takže přežije i
@@ -9,8 +13,14 @@ import Icon from './ui/Icon';
  */
 
 const UNDO_MS = 6000;
-/** Výchozí odstup lišty od spodku (nad spodní lištou záložek). */
-const BASE_BOTTOM_PX = 80;
+/**
+ * Odstup lišty od spodku = max(výchozí odstup, inset docku časovačů + mezera). Výchozí
+ * odstup je v třídách níže, protože se liší podle šířky okna:
+ * - 80 px (`bottom-[max(80px,…)]`) = nad spodní lištou záložek; platí všude pod 1024 px
+ *   a na širokém okně na obrazovkách bez lišty (beze změny proti dřívějšku),
+ * - 12 px (`lg:bottom-[max(12px,…)]`) = na širokém okně na obrazovkách s bočním panelem,
+ *   kde spodní lišta není.
+ */
 /** Mezera mezi lištou a tím, co je pod ní (dock časovačů). */
 const INSET_GAP_PX = 8;
 
@@ -19,6 +29,7 @@ interface ActiveRequest extends UndoRequest {
 }
 
 export function UndoProvider({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
   const [request, setRequest] = useState<ActiveRequest | null>(null);
   const [bottomInset, setBottomInsetState] = useState(0);
   const timer = useRef<number | null>(null);
@@ -73,15 +84,22 @@ export function UndoProvider({ children }: { children: ReactNode }) {
 
   // Stabilní hodnota: změna insetu nepřekreslí všechny `useUndo()` obrazovky.
   const value = useMemo(() => ({ showUndo, setBottomInset }), [showUndo, setBottomInset]);
-  const bottom = Math.max(BASE_BOTTOM_PX, bottomInset + INSET_GAP_PX);
+  // Inset jde do CSS proměnné; o výchozím odstupu (podle šířky okna) rozhodují třídy.
+  const insetStyle: CSSProperties & Record<'--undo-inset', string> = {
+    '--undo-inset': `${bottomInset + INSET_GAP_PX}px`,
+  };
+  const onTabScreen = TAB_PATHS.includes(pathname);
 
   return (
     <UndoContext.Provider value={value}>
       {children}
       {request ? (
         <div
-          className="pointer-events-none fixed inset-x-0 z-50 flex justify-center px-4"
-          style={{ bottom: `${bottom}px` }}
+          className={cx(
+            'pointer-events-none fixed inset-x-0 z-50 flex justify-center px-4 bottom-[max(80px,var(--undo-inset))]',
+            onTabScreen && cx('lg:bottom-[max(12px,var(--undo-inset))]', TAB_RAIL.floatLeft),
+          )}
+          style={insetStyle}
         >
           <div className="pointer-events-auto flex w-full max-w-sm items-center justify-between gap-3 rounded-2xl bg-stone-900 py-1.5 pl-4 pr-1.5 text-sm text-white shadow-lg dark:bg-stone-800 dark:ring-1 dark:ring-white/10">
             {/* Delší zpráva se zalomí na dva řádky, místo aby se ořízla. */}

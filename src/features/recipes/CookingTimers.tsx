@@ -28,6 +28,7 @@ import { useUndo } from '../../components/undoContext';
 import { TAB_PATHS } from '../../components/TabLayout';
 import { FIELD } from '../../components/ui/styles';
 import { cx } from '../../components/ui/cx';
+import { TAB_RAIL } from '../../components/ui/layout';
 import Icon from '../../components/ui/Icon';
 
 const ROW_CLASS: Record<TimerState, string> = {
@@ -110,7 +111,7 @@ export default function TimerDock() {
     void snoozeTimer(timer.id);
   }
 
-  // Na obrazovkách se spodní lištou sedí nad ní.
+  // Na obrazovkách se spodní lištou sedí nad ní; od `lg` je místo lišty boční panel → dole, vpravo od něj.
   const aboveTabs = TAB_PATHS.includes(pathname);
   const list = (
     <ul className="mx-auto flex w-full max-w-2xl flex-col gap-1.5">
@@ -193,7 +194,10 @@ export default function TimerDock() {
       <section
         ref={sectionRef}
         aria-label="Časovače"
-        className={`fixed inset-x-0 z-30 px-3 pb-3 pt-1 ${aboveTabs ? 'bottom-16' : 'bottom-0'}`}
+        className={cx(
+          'fixed inset-x-0 z-30 px-3 pb-3 pt-1',
+          aboveTabs ? cx('bottom-16 lg:bottom-0', TAB_RAIL.floatLeft) : 'bottom-0',
+        )}
       >
         {list}
       </section>

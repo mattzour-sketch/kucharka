@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Recipe } from '../../db';
@@ -16,6 +16,7 @@ import { RecipeGridSkeleton } from '../../components/ui/Loading';
 import { isQuick } from '../../lib/prepTime';
 import { matchesQuery, recipeHaystack } from '../../lib/search';
 import { orderFilterTags } from '../../lib/tags';
+import { useSearchShortcut } from '../../hooks/useSearchShortcut';
 
 type SortKey = 'updated' | 'cooked' | 'name';
 
@@ -34,6 +35,9 @@ export default function RecipeListScreen() {
   // (tlačítko Zpět) zůstanou, jak byly. Bez localStorage (pravidlo 6). Mění se přes
   // `replace`, ať každé písmeno hledání nepřidává krok do historie.
   const [params, setParams] = useSearchParams();
+  // Klávesa `/` skočí do hledání (bez pole – prázdný seznam – nedělá nic).
+  const searchRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(searchRef);
   const sortParam = params.get('razeni');
   const sort: SortKey = sortParam === 'cooked' || sortParam === 'name' ? sortParam : 'updated';
   const favOnly = params.get('oblibene') === '1';
@@ -176,7 +180,12 @@ export default function RecipeListScreen() {
         }
         below={
           recipes.length > 0 ? (
-            <SearchField value={query} onChange={setQuery} placeholder="hledat recept, surovinu, postup…" />
+            <SearchField
+              inputRef={searchRef}
+              value={query}
+              onChange={setQuery}
+              placeholder="hledat recept, surovinu, postup…"
+            />
           ) : undefined
         }
       />

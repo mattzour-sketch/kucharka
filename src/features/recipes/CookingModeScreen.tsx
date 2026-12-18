@@ -16,9 +16,11 @@ import { ingredientHeadingLabel, isIngredientHeading } from '../../lib/ingredien
 import { addPortion } from '../foods/foodPortionsRepo';
 import { splitStepByDurations } from '../../lib/duration';
 import { cookingSteps } from '../../lib/recipeText';
+import { splitLayout } from '../../lib/splitLayout';
 import { matchStepIngredients } from '../../lib/stepIngredients';
 import { isStaleTimer, isTimerGone, stepTimerLabel, stepTimerSource, timerState } from '../../lib/timers';
 import { useWakeLock } from '../../hooks/useWakeLock';
+import { useStickyFit } from '../../hooks/useStickyFit';
 import { getAllRecipeItems, getRecipeItems } from './recipesRepo';
 import {
   clearCookSession,
@@ -49,6 +51,7 @@ import { cardClass } from '../../components/ui/cardClass';
 import { Skeleton, ReadingSkeleton } from '../../components/ui/Loading';
 import { FIELD, SECTION_TITLE, LABEL, LINK, CHECK, CHECK_ON, CHECK_OFF } from '../../components/ui/styles';
 import Icon from '../../components/ui/Icon';
+import { SCREEN_WIDTH, STICKY_COLUMN_TOP_CLASS, STICKY_COLUMN_TOP_PX } from '../../components/ui/layout';
 
 // Do téhle doby se sezení obnoví tiše; po delší době appka nabídne volbu (§6 [R]).
 const STALE_MS = 3 * 60 * 60 * 1000;
@@ -86,7 +89,8 @@ function replacementAmountLabel(replacement: CookReplacement): string {
  * odškrtávání surovin, časovače, a odchylky (vypnout / změnit množství / nahradit
  * pro dnešek). Recept se tu NIKDY nemění – trvalé úpravy jsou jen v Upravit
  * (rozhodnutí uživatele 2026-09-25). Suroviny a postup jsou na dvou záložkách,
- * ať se k postupu nescrolluje přes všechny suroviny. Stav sezení přežije odchod z appky.
+ * ať se k postupu nescrolluje přes všechny suroviny; na širokém okně (≥ 1024 px) jsou
+ * místo záložek dva sloupce vedle sebe. Stav sezení přežije odchod z appky.
  */
 export default function CookingModeScreen() {
   const { id } = useParams();
@@ -155,6 +159,16 @@ export default function CookingModeScreen() {
   );
   const { showUndo } = useUndo();
   useWakeLock();
+
+  // Suroviny i postup → záložky pod 1024 px, dva sloupce od `lg` (jedno pravidlo pro obojí).
+  // Počítá se před návraty pro načítání / nenalezeno, protože na něm visí hook.
+  const isSplit =
+    splitLayout({
+      ingredientCount: data?.items.length ?? 0,
+      stepCount: cookingSteps(data?.recipe?.instructions).length,
+    }) === 'split';
+  const ingredientsColumnRef = useRef<HTMLElement>(null);
+  const stickIngredients = useStickyFit(ingredientsColumnRef, STICKY_COLUMN_TOP_PX, isSplit);
 
   // Panel „Uložit do historie" se rozbalí pod okrajem obrazovky a za plovoucími časovači –
   // posunout ho doprostřed, ať je tlačítko Uložit hned vidět.
@@ -263,7 +277,7 @@ export default function CookingModeScreen() {
           backLabel="Zpět na recept"
           title={<Skeleton className="h-4 w-32" />}
         />
-        <main className="mx-auto max-w-2xl px-4 py-4">
+        <main className={cx('mx-auto px-4 py-4', SCREEN_WIDTH.narrow)}>
           <ReadingSkeleton />
         </main>
       </div>
@@ -468,9 +482,8 @@ export default function CookingModeScreen() {
   const allDone = totalUnits > 0 && doneUnits === totalUnits;
   const currentStepIndex = steps.findIndex((_, index) => !doneSteps.has(index));
   const allIngredientsChecked = ingredientUnits.length > 0 && checkedCount === ingredientUnits.length;
-  // Záložky jen když je co přepínat; jinak se ukáže to, co recept má.
-  const hasTabs = items.length > 0 && steps.length > 0;
-  const shownTab: CookTab = hasTabs ? tab : items.length > 0 ? 'ingredients' : 'steps';
+  // Záložky jen když je co přepínat (pod 1024 px); od `lg` jsou místo nich dva sloupce.
+  const hasTabs = isSplit;
   const staleDoneCount = stalePrompt
     ? stalePrompt.checkedItemIds.length + (stalePrompt.doneStepIndices ?? []).length
     : 0;
@@ -546,13 +559,13 @@ export default function CookingModeScreen() {
     <div className="min-h-dvh">
       <ScreenHeader
         variant="stack"
-        width="narrow"
+        width={isSplit ? 'split' : 'narrow'}
         backTo={`/recept/${recipe.id}`}
         backLabel="Zpět na recept"
         title={recipe.name}
       />
 
-      <main className="mx-auto max-w-2xl px-4 py-4">
+      <main className={cx('mx-auto px-4 py-4', SCREEN_WIDTH[isSplit ? 'split' : 'narrow'])}>
         {lastLog || ownNotes.length > 0 ? (
           <div className={cardClass({ padding: 'row', className: 'mb-4 space-y-1.5 text-sm text-stone-700 dark:text-stone-300' })}>
             {lastLog ? (
@@ -619,7 +632,7 @@ export default function CookingModeScreen() {
         {hasTabs ? (
           // Velké cíle na ťuknutí (mastné ruce), počty odškrtnutého přímo v záložce.
           <div
-            className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-stone-900/[0.07] p-1 dark:bg-white/10"
+            className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-stone-900/[0.07] p-1 lg:hidden dark:bg-white/10"
             role="tablist"
             aria-label="Suroviny nebo postup"
           >
@@ -648,10 +661,34 @@ export default function CookingModeScreen() {
           </div>
         ) : null}
 
-        {shownTab === 'ingredients' && items.length > 0 ? (
-          <section>
-            <div className={cx('flex items-center gap-3', hasTabs ? 'justify-end' : 'justify-between')}>
-              {hasTabs ? null : (
+        {/* Při záložkách jsou v DOM obě sekce; neaktivní je pod 1024 px skrytá (`hidden`),
+            od `lg` jsou vidět obě ve dvou sloupcích. Stav `tab` se tak při změně šířky
+            okna neztratí. Bez záložek je jen jedna sekce a obal je bez tříd. */}
+        <div
+          className={
+            isSplit
+              ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-x-10'
+              : undefined
+          }
+        >
+        {items.length > 0 ? (
+          <section
+            ref={ingredientsColumnRef}
+            className={cx(
+              hasTabs && tab !== 'ingredients' && 'hidden lg:block',
+              stickIngredients && cx('lg:sticky', STICKY_COLUMN_TOP_CLASS),
+            ) || undefined}
+          >
+            <div className={cx('flex items-center gap-3', hasTabs ? 'justify-end lg:justify-between' : 'justify-between')}>
+              {hasTabs ? (
+                // Na širokém okně není přepínač – počet odškrtnutého je u nadpisu sloupce.
+                <h2 className={cx(SECTION_TITLE, 'hidden items-baseline gap-2 lg:flex')}>
+                  Suroviny
+                  <span className="text-sm font-semibold tabular-nums text-stone-600 dark:text-stone-400">
+                    {checkedCount}/{ingredientUnits.length}
+                  </span>
+                </h2>
+              ) : (
                 <h2 className={SECTION_TITLE}>Suroviny</h2>
               )}
               <ServingsStepper
@@ -846,7 +883,7 @@ export default function CookingModeScreen() {
               <button
                 type="button"
                 onClick={() => setTab('steps')}
-                className="mt-4 min-h-12 w-full rounded-2xl bg-brand/10 text-base font-bold text-brand-dark transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 dark:bg-brand-bright/20 dark:text-brand-light motion-reduce:active:scale-100"
+                className="mt-4 min-h-12 w-full rounded-2xl bg-brand/10 text-base font-bold text-brand-dark transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 lg:hidden dark:bg-brand-bright/20 dark:text-brand-light motion-reduce:active:scale-100"
               >
                 Na postup →
               </button>
@@ -854,12 +891,20 @@ export default function CookingModeScreen() {
           </section>
         ) : null}
 
-        {shownTab === 'steps' && steps.length > 0 ? (
-          <section className={hasTabs ? undefined : 'mt-8'}>
-            {hasTabs ? null : (
+        {steps.length > 0 ? (
+          <section className={hasTabs ? (tab !== 'steps' ? 'hidden lg:block' : undefined) : 'mt-8'}>
+            {hasTabs ? (
+              // Výška jako řádek s počítadlem porcí vlevo, ať první surovina a první krok lícují.
+              <h2 className={cx(SECTION_TITLE, 'hidden min-h-10 items-center gap-2 lg:flex')}>
+                Postup
+                <span className="text-sm font-semibold tabular-nums text-stone-600 dark:text-stone-400">
+                  {doneStepCount}/{steps.length}
+                </span>
+              </h2>
+            ) : (
               <h2 className={SECTION_TITLE}>Postup</h2>
             )}
-            <ol className={cx('space-y-4', !hasTabs && 'mt-2')}>
+            <ol className={cx('space-y-4', hasTabs ? 'lg:mt-2' : 'mt-2')}>
               {steps.map((step, index) => {
                 const stepDone = doneSteps.has(index);
                 const isCurrent = index === currentStepIndex;
@@ -915,6 +960,7 @@ export default function CookingModeScreen() {
             </ol>
           </section>
         ) : null}
+        </div>
 
         {items.length === 0 && steps.length === 0 ? (
           <p className="mt-6 text-stone-600 dark:text-stone-400">Recept zatím nemá suroviny ani postup.</p>

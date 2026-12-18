@@ -13,8 +13,10 @@ import { formatPrepTime } from '../../lib/prepTime';
 import { originalNoteText, partitionNotes } from '../../lib/originalNote';
 import { buildRecipeText } from '../../lib/shareText';
 import { cookingSteps } from '../../lib/recipeText';
+import { splitLayout } from '../../lib/splitLayout';
 import LinkedText from '../../components/ui/LinkedText';
 import { useObjectUrl } from '../../hooks/useObjectUrl';
+import { useStickyFit } from '../../hooks/useStickyFit';
 import { nutritionFromData } from '../nutrition/recipeNutrition';
 import NutritionSummary from '../nutrition/NutritionSummary';
 import { addRecipePhoto, deleteRecipePhoto, getRecipePhotos, restoreRecipePhoto } from '../photos/photosRepo';
@@ -53,6 +55,7 @@ import { cx } from '../../components/ui/cx';
 import { ReadingSkeleton } from '../../components/ui/Loading';
 import { useBackToClose } from '../../hooks/useBackToClose';
 import { SECTION_TITLE } from '../../components/ui/styles';
+import { SCREEN_WIDTH, STICKY_COLUMN_TOP_CLASS, STICKY_COLUMN_TOP_PX } from '../../components/ui/layout';
 
 /** Nabídka porcí u receptu bez počtu porcí (víc porcí se nastaví v Upravit). */
 const SERVINGS_CHOICES = [1, 2, 3, 4, 5, 6];
@@ -101,11 +104,21 @@ export default function RecipeDetailScreen() {
   const cookLogs = useLiveQuery(() => (id ? getCookLogs(id) : Promise.resolve([])), [id]) ?? [];
   const notes = useLiveQuery(() => (id ? getRecipeNotes(id) : Promise.resolve([])), [id]) ?? [];
 
+  // Široké okno (≥ 1024 px): suroviny a postup vedle sebe, jen když recept má obojí.
+  // Počítá se už tady, protože hook níž musí běžet před návraty pro načítání / nenalezeno.
+  const isSplit =
+    splitLayout({
+      ingredientCount: data?.items.length ?? 0,
+      stepCount: cookingSteps(data?.recipe?.instructions).length,
+    }) === 'split';
+  const ingredientsColumnRef = useRef<HTMLDivElement>(null);
+  const stickIngredients = useStickyFit(ingredientsColumnRef, STICKY_COLUMN_TOP_PX, isSplit);
+
   if (data === undefined) {
     return (
       <div className="min-h-dvh">
         <ScreenHeader variant="stack" width="narrow" backTo={recipeListHref()} backLabel="Zpět na seznam" />
-        <main className="mx-auto max-w-2xl px-4 py-4">
+        <main className={cx('mx-auto px-4 py-4', SCREEN_WIDTH.narrow)}>
           <ReadingSkeleton />
         </main>
       </div>
@@ -252,7 +265,7 @@ export default function RecipeDetailScreen() {
     <div className="min-h-dvh">
       <ScreenHeader
         variant="stack"
-        width="narrow"
+        width={isSplit ? 'split' : 'narrow'}
         backTo={recipeListHref()}
         backLabel="Zpět na seznam"
         actions={
@@ -285,7 +298,7 @@ export default function RecipeDetailScreen() {
         }
       />
 
-      <main className="mx-auto max-w-2xl px-4 py-4">
+      <main className={cx('mx-auto px-4 py-4', SCREEN_WIDTH[isSplit ? 'split' : 'narrow'])}>
         <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight">
           {recipe.name || '(bez názvu)'}
         </h1>
@@ -348,6 +361,19 @@ export default function RecipeDetailScreen() {
           onChange={onPhotoInput}
         />
 
+        {/* Na širokém okně dva sloupce: vlevo kalorie + suroviny (sticky, když se vejdou do
+            okna), vpravo postup. Pod 1024 px a u receptu bez jedné z částí jsou obaly bez tříd. */}
+        <div
+          className={
+            isSplit
+              ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-x-10'
+              : undefined
+          }
+        >
+        <div
+          ref={ingredientsColumnRef}
+          className={stickIngredients ? cx('lg:sticky', STICKY_COLUMN_TOP_CLASS) : undefined}
+        >
         {hasIngredients ? (
           <section className="mt-5">
             {nutrition.computable || nutrition.hasCycle ? (
@@ -415,9 +441,11 @@ export default function RecipeDetailScreen() {
             ) : null}
           </section>
         ) : null}
+        </div>
 
+        <div>
         {hasSteps ? (
-          <section className="mt-8">
+          <section className={cx('mt-8', isSplit && 'lg:mt-5')}>
             <h2 className={SECTION_TITLE}>Postup</h2>
             {steps.length > 1 ? (
               // Kroky číslované stejně jako ve vaření (vlastní „1." z textu se neopakuje).
@@ -438,6 +466,8 @@ export default function RecipeDetailScreen() {
             )}
           </section>
         ) : null}
+        </div>
+        </div>
 
         {legacyText ? (
           <Card className="mt-5">
@@ -660,7 +690,10 @@ function PhotoThumb({ blob, hero = false, onClick }: { blob: Blob; hero?: boolea
       onClick={onClick}
       className={cx(
         'shrink-0 overflow-hidden bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 dark:bg-stone-900',
-        hero ? 'mt-4 block aspect-[16/10] w-full rounded-2xl sm:aspect-[21/9]' : 'h-16 w-16 rounded-xl',
+        // Na širokém okně nejvýš min(400px, 40vh), ať na notebooku zbyde místo na suroviny a postup.
+        hero
+          ? 'mt-4 block aspect-[16/10] w-full rounded-2xl sm:aspect-[21/9] lg:max-h-[min(400px,40vh)]'
+          : 'h-16 w-16 rounded-xl',
       )}
     >
       {url ? <img src={url} alt="Fotka receptu" className="h-full w-full object-cover" /> : null}

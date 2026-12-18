@@ -314,5 +314,6 @@ Velké stories jsou hotové. UC021 Týdenní plán je zahozený. V backlogu zůs
 už řeší Sdílení do appky) a **UC027** (koliduje s architekturou zachycení). Další práce jsou drobná
 vylepšení z dogfoodingu a procházek appkou, ne nové stories. Procházky 2026-10-29 i 2026-10-31
 jsou hotové, procházka 2026-11-11 taky (všech 14 bodů). Procházka 2026-11-18 je hotová
-celá (body 5–8 dne 2026-12-01). Odložené zůstává vlastní písmo, boční
-panel na desktopu a hustší řádkový seznam Potravin (K úvaze u procházky 2026-11-11).
+celá (body 5–8 dne 2026-12-01). Odložené zůstává vlastní písmo
+a hustší řádkový seznam Potravin (K úvaze u procházky 2026-11-11). Rozložení pro široké okno je
+hotové (`docs/specs/desktop-rozlozeni.md`).
